@@ -7,6 +7,8 @@
 <meta name="description" content="Scale Pete's straight, poolish, biga and sourdough pizza dough recipes, with ingredient weights and fermentation guides.">
 <title>Pete’s Doughs — Pizza Dough Calculator</title>
 <style>
+@font-face{font-family:"Bricolage Grotesque";src:url("./fonts/BricolageGrotesque.ttf") format("truetype");font-style:normal;font-weight:200 800;font-display:swap}
+
 :root{color-scheme:light;--paper:#f7f5ed;--white:#fffef9;--ink:#26382b;--muted:#637064;--line:#d9dcd0;--red:#a83d2c;--red-dark:#873020;--sage:#e6ead7;--soft:#f0f1e5;--gold:#bd803a;--display:'Helvetica Neue',Helvetica,Arial,sans-serif;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
@@ -36,7 +38,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .eyebrow{text-transform:uppercase;font-size:12px;font-weight:750;letter-spacing:2px;color:var(--red);display:flex;align-items:center;gap:9px}
 .eyebrow:before{content:"";width:24px;height:2px;background:var(--red)}
 h1,h2,h3,p{margin:0}
-h1{font:750 clamp(42px,5.4vw,74px)/1.02 var(--display);letter-spacing:-4px;margin:12px 0 10px}
+h1{font:800 clamp(42px,5.4vw,74px)/1.02 "Bricolage Grotesque",var(--display);font-variation-settings:"opsz" 96;letter-spacing:-.036em;margin:12px 0 10px}
 .hero-copy p{font-size:18px;color:#465747;max-width:550px;line-height:1.45}
 .hero-art{width:clamp(260px,34vw,410px);height:258px;flex:none;align-self:center;overflow:visible}
 main{padding:34px 0 48px}
@@ -140,7 +142,7 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
 @media(min-width:1100px){.panel-pad{padding:27px}.dough-card{padding:19px;gap:16px}.dough-card .sketch{width:72px;height:72px}}
 @media(max-width:1000px){.dough-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.wrap{width:min(100% - 40px,1160px)}.dough-card{gap:8px;padding:12px;min-height:105px}.dough-card .sketch{width:43px;height:43px}.card-title{font-size:21px}.card-desc{font-size:13px}.workspace{grid-template-columns:minmax(235px,.8fr) minmax(0,1.2fr);gap:14px}.panel-pad{padding:17px}.metric{padding:11px 8px}.vol{display:none}.hero-art{width:280px}.nav{gap:15px}}
-@media(max-width:670px){.wrap{width:calc(100% - 28px)}.topinner{height:61px}.wordmark{font-size:24px}.brandmark{width:28px;height:35px}.nav a{display:none}.nav{gap:0}.nav .btn{font-size:13px;padding:8px 10px}.hero-inner{min-height:180px;gap:0}.hero-copy{padding:23px 0 25px;max-width:100%}.hero-copy p{font-size:15px;max-width:340px}.hero-art{width:130px;height:145px;position:absolute;right:-35px;top:1px;opacity:.38;pointer-events:none}.hero-copy .eyebrow{font-size:10px;letter-spacing:1.4px}.hero h1{font-size:43px;letter-spacing:-2.5px;margin:8px 0}.hero-copy p{max-width:290px}main{padding-top:23px}.section-heading{display:block;margin-bottom:12px}h2{font-size:27px}.section-heading p{font-size:14px}.dough-options{gap:7px}.dough-card{display:flex;padding:10px 8px;min-height:82px;border-radius:10px;text-align:left;gap:6px}.dough-card .sketch{width:32px;height:32px;display:block;margin:0;flex:none}.card-copy{padding:0 7px 0 0}.card-title{font-size:17px;margin:0;letter-spacing:-.6px}.card-desc{font-size:12px;line-height:1.25;margin-top:3px}.radio{width:11px;height:11px;top:7px;right:7px}.dough-card[aria-pressed="true"] .radio{border-width:3.5px}.workspace{display:block;margin-top:17px}.results{margin-top:15px}.panel-pad{padding:17px}.panel-head h2,.guide-intro h2{font-size:24px}.field{margin-top:14px}.steps{grid-template-columns:1fr;gap:13px}.guide-box{padding:17px}.guide-intro{align-items:start;flex-wrap:wrap}.sauce-content{grid-template-columns:1fr;gap:8px}.metric strong{font-size:25px}.metric-label{font-size:12px}.vol{display:none}td,th{font-size:13px}.stage-head h3{font-size:19px}.stage-note{font-size:12px}}
+@media(max-width:670px){.wrap{width:calc(100% - 28px)}.topinner{height:61px}.wordmark{font-size:24px}.brandmark{width:28px;height:35px}.nav a{display:none}.nav{gap:0}.nav .btn{font-size:13px;padding:8px 10px}.hero-inner{min-height:180px;gap:0}.hero-copy{padding:23px 0 25px;max-width:100%}.hero-copy p{font-size:15px;max-width:340px}.hero-art{width:130px;height:145px;position:absolute;right:-35px;top:1px;opacity:.38;pointer-events:none}.hero-copy .eyebrow{font-size:10px;letter-spacing:1.4px}.hero h1{font-size:43px;font-variation-settings:"opsz" 48;letter-spacing:-.036em;margin:8px 0}.hero-copy p{max-width:290px}main{padding-top:23px}.section-heading{display:block;margin-bottom:12px}h2{font-size:27px}.section-heading p{font-size:14px}.dough-options{gap:7px}.dough-card{display:flex;padding:10px 8px;min-height:82px;border-radius:10px;text-align:left;gap:6px}.dough-card .sketch{width:32px;height:32px;display:block;margin:0;flex:none}.card-copy{padding:0 7px 0 0}.card-title{font-size:17px;margin:0;letter-spacing:-.6px}.card-desc{font-size:12px;line-height:1.25;margin-top:3px}.radio{width:11px;height:11px;top:7px;right:7px}.dough-card[aria-pressed="true"] .radio{border-width:3.5px}.workspace{display:block;margin-top:17px}.results{margin-top:15px}.panel-pad{padding:17px}.panel-head h2,.guide-intro h2{font-size:24px}.field{margin-top:14px}.steps{grid-template-columns:1fr;gap:13px}.guide-box{padding:17px}.guide-intro{align-items:start;flex-wrap:wrap}.sauce-content{grid-template-columns:1fr;gap:8px}.metric strong{font-size:25px}.metric-label{font-size:12px}.vol{display:none}td,th{font-size:13px}.stage-head h3{font-size:19px}.stage-note{font-size:12px}}
 @media(max-width:360px){.vol{display:none}.wordmark{font-size:21px}.brand{gap:6px}.metric{padding:9px 5px}.metric strong{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{body{background:white;color:#172217;font-size:11pt}.topbar,.hero,.dough-options,.settings,.section-heading,.result-actions,.live,.segment,.sauce-box,footer,.link-button,dialog{display:none!important}.wrap{width:100%}main{padding:0}.workspace{display:block;margin:0}.panel,.guide-box{box-shadow:none;border:0}.panel-pad,.guide-box{padding:8px 0}.guide{margin-top:15px}.guide-intro{margin-bottom:5px}.steps{display:block}.step{break-inside:avoid;margin-top:8px}.recipe-stage,.metrics{break-inside:avoid}.vol{display:table-cell}td{padding:4px 0}}
@@ -159,6 +161,7 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
 @media(max-width:670px){.brand-logo{display:none}.brand-icon{display:block}}
 </style>
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+<link rel="preload" href="./fonts/BricolageGrotesque.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 <body>
 <header class="topbar">
