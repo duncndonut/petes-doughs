@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ed">
+<meta name="description" content="Scale Pete's straight, poolish, biga and sourdough pizza dough recipes, with ingredient weights and fermentation guides.">
+<title>Pete’s Doughs — Pizza Dough Calculator</title>
+<style>
+:root{color-scheme:light;--paper:#f7f5ed;--white:#fffef9;--ink:#26382b;--muted:#637064;--line:#d9dcd0;--red:#a83d2c;--red-dark:#873020;--sage:#e6ead7;--soft:#f0f1e5;--gold:#bd803a;--display:'Helvetica Neue',Helvetica,Arial,sans-serif;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select{ -webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ae5135;outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 64px));margin:0 auto}
+.topbar{border-bottom:1px solid var(--line);background:var(--paper)}
+.topinner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brandmark{width:34px;height:42px;color:var(--red);flex:none}
+.wordmark{font:800 27px/1 var(--display);letter-spacing:-1.5px}
+.nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:650}
+.nav a:hover{color:var(--red)}
+.btn{border:1px solid var(--ink);border-radius:9px;display:inline-flex;gap:9px;align-items:center;justify-content:center;font-weight:650;padding:10px 16px;background:transparent;line-height:1.25}
+.btn:hover{background:var(--soft)}
+.btn-dark{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.btn-dark:hover{background:#394c3c}
+.icon{width:19px;height:19px;display:inline-block;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hero{background:var(--sage);border-bottom:1px solid #cdd3bd;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;inset:0;opacity:.15;pointer-events:none;background-image:radial-gradient(#61734c 0.7px,transparent 0.9px);background-size:7px 7px;mask-image:linear-gradient(90deg,transparent 25%,#000 90%)}
+.hero-inner{min-height:258px;display:flex;align-items:center;justify-content:space-between;position:relative;gap:18px}
+.hero-copy{padding:30px 0 35px;position:relative;z-index:1;max-width:680px}
+.eyebrow{text-transform:uppercase;font-size:12px;font-weight:750;letter-spacing:2px;color:var(--red);display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--red)}
+h1,h2,h3,p{margin:0}
+h1{font:750 clamp(42px,5.4vw,74px)/1.02 var(--display);letter-spacing:-4px;margin:12px 0 10px}
+.hero-copy p{font-size:18px;color:#465747;max-width:550px;line-height:1.45}
+.hero-art{width:clamp(260px,34vw,410px);height:258px;flex:none;align-self:center;overflow:visible}
+main{padding:34px 0 48px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}
+h2{font:700 31px/1.15 var(--display);letter-spacing:-1.1px}
+.section-heading p,.subtext{font-size:15px;color:var(--muted)}
+.dough-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dough-card{background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:16px;position:relative;text-align:left;display:flex;align-items:center;gap:13px;min-height:116px;transition:background .15s,border-color .15s,transform .15s}
+.dough-card:hover{border-color:#a5ad95;transform:translateY(-1px)}
+.dough-card[aria-pressed="true"]{border-color:var(--red);background:#fcf0e5;box-shadow:0 0 0 1px var(--red) inset}
+.dough-card .sketch{width:62px;height:62px;flex:none;color:var(--ink)}
+.dough-card[aria-pressed="true"] .sketch{color:var(--red)}
+.card-copy{min-width:0;padding-right:12px}
+.card-title{display:block;font:700 23px/1.15 var(--display);letter-spacing:-.7px;margin-bottom:3px}
+.card-desc{display:block;font-size:14px;color:var(--muted);line-height:1.35}
+.radio{position:absolute;right:13px;top:14px;width:15px;height:15px;border:1.5px solid #a7af9f;border-radius:50%;background:var(--white)}
+.dough-card[aria-pressed="true"] .radio{border:5px solid var(--red);background:var(--white)}
+.workspace{display:grid;grid-template-columns:minmax(290px, .83fr) minmax(0,1.35fr);align-items:start;gap:22px;margin-top:26px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 10px rgba(43,52,37,.035);overflow:hidden}
+.panel-pad{padding:24px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.panel-head h2{font-size:27px;letter-spacing:-.9px}
+.link-button{border:0;background:none;padding:4px 0;color:var(--red);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.field{margin-top:20px}
+.field:first-of-type{margin-top:0}
+label,.field-label{display:block;font-size:15px;font-weight:700;margin-bottom:8px}
+.field-hint{font-size:13px;color:var(--muted);margin-top:6px}
+input[type="number"],select{width:100%;height:44px;border:1px solid #bfc7b7;border-radius:8px;background:var(--white);padding:8px 12px;outline-offset:2px}
+select{appearance:none;padding-right:35px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233a4b39' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.size-control{display:flex;gap:8px;align-items:center}
+.size-control input{width:84px;flex:1;min-width:65px}
+.size-presets{display:flex;gap:5px;flex:2}
+.preset{border:1px solid #c8cdbf;background:var(--white);border-radius:8px;min-width:37px;height:42px;flex:1;font-size:14px;font-weight:650;padding:4px}
+.preset[aria-pressed="true"]{color:var(--red-dark);background:#fae9db;border-color:var(--red)}
+.stepper{display:flex;border:1px solid #bfc7b7;border-radius:8px;overflow:hidden;height:44px}
+.stepper button{border:0;background:var(--soft);width:46px;font-size:23px;font-weight:500;line-height:1}
+.stepper button:disabled{color:#9da595;cursor:default}
+.stepper input{border:0;border-radius:0;height:42px;text-align:center;min-width:0;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.divider{height:1px;background:var(--line);margin:22px 0}
+.check{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;font-weight:600;font-size:15px}
+.check input{accent-color:var(--red);width:19px;height:19px;flex:none;margin:2px 0 0}
+.check small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:2px}
+.results .panel-head{margin-bottom:16px}
+.live{font-size:12px;white-space:nowrap;color:#416142;background:var(--soft);border:1px solid #d6ddc8;border-radius:30px;padding:5px 9px;font-weight:650;display:inline-flex;align-items:center;gap:6px}
+.live:before{content:"";width:7px;height:7px;background:#617e53;border-radius:50%}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #d6dcc8;border-radius:12px;background:var(--soft);overflow:hidden;margin-bottom:22px}
+.metric{padding:14px 14px 13px;min-width:0}
+.metric+.metric{border-left:1px solid #d6dcc8}
+.metric-label{font-size:13px;color:#4e5f4b;font-weight:600;display:block;line-height:1.25}
+.metric strong{display:block;font:700 clamp(23px,3vw,35px)/1.15 var(--display);letter-spacing:-1.1px;margin-top:4px;font-variant-numeric:tabular-nums}
+.metric strong span{font:600 15px/1 var(--sans);letter-spacing:0;margin-left:2px}
+.recipe-stage{margin-top:18px}
+.stage-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
+.stage-head h3,.subhead{font:700 21px/1.2 var(--display);letter-spacing:-.5px}
+.stage-note{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:8px 0;border-bottom:1px solid var(--line)}
+td{font-size:15px;padding:9px 0;border-bottom:1px solid #e7e9df;vertical-align:middle}
+th:not(:first-child),td:not(:first-child){text-align:right}
+td.weight{font-weight:750;color:var(--ink);white-space:nowrap}
+td.pct{color:var(--muted);font-size:14px;white-space:nowrap;padding-left:8px}
+td.vol{color:var(--muted);font-size:13px;white-space:nowrap;padding-left:8px}
+td.name{padding-right:8px}
+td.name small{display:block;color:var(--muted);font-size:12px}
+tr.reuse td{background:#f4f3e9}
+tr.reuse td:first-child{padding-left:8px}
+tr.reuse td:last-child{padding-right:8px}
+.table-note{font-size:13px;color:var(--muted);margin:9px 0 0}
+.topping-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.segment{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--soft);gap:2px}
+.segment button{border:0;background:transparent;padding:5px 9px;font-size:12px;font-weight:650;border-radius:6px}
+.segment button[aria-pressed="true"]{background:var(--white);box-shadow:0 1px 3px #26382b22}
+.result-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.result-actions .btn{font-size:14px;padding:8px 12px;border-color:#bfc7b7}
+.guide{margin-top:32px}
+.guide-box{border:1px solid var(--line);border-radius:16px;background:var(--white);padding:22px 24px}
+.guide-intro{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+.guide-intro h2{font-size:27px}
+.time-tag{background:#f5e7d7;color:#803d27;border:1px solid #e9cdb5;border-radius:24px;font-size:13px;font-weight:700;padding:5px 10px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:18px}
+.step{border-top:2px solid #c7cfb8;padding-top:13px}
+.step-kicker{font-size:12px;font-weight:750;letter-spacing:1px;text-transform:uppercase;color:var(--red)}
+.step h3{font:700 21px/1.25 var(--display);margin:4px 0 7px}
+.step p{font-size:14px;line-height:1.55;color:#4f5e50}
+.step p+p{margin-top:8px}
+.research{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.5}.research a{color:var(--red);text-decoration:underline;text-underline-offset:3px}.sauce-box{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:var(--white);padding:14px 20px}
+summary{cursor:pointer;font-weight:700}
+.sauce-content{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:10px}
+.sauce-content p,.sauce-content li{font-size:14px;color:var(--muted)}
+.sauce-content ul{margin:0;padding-left:19px}
+footer{border-top:1px solid var(--line);padding:17px 0 25px;color:var(--muted);font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+dialog{width:min(460px,calc(100% - 32px));border:1px solid var(--line);border-radius:17px;padding:23px;background:var(--white);color:var(--ink);box-shadow:0 20px 70px #26382b40}
+dialog::backdrop{background:#26382b66}
+dialog h2{font-size:25px;margin-bottom:8px}
+dialog p{color:var(--muted);font-size:15px;margin-bottom:14px}
+dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;border:1px solid #bfc7b7;border-radius:8px;padding:10px;background:var(--white);color:var(--ink);font:14px/1.45 var(--sans)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:13px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1100px){.panel-pad{padding:27px}.dough-card{padding:19px;gap:16px}.dough-card .sketch{width:72px;height:72px}}
+@media(max-width:1000px){.dough-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.wrap{width:min(100% - 40px,1160px)}.dough-card{gap:8px;padding:12px;min-height:105px}.dough-card .sketch{width:43px;height:43px}.card-title{font-size:21px}.card-desc{font-size:13px}.workspace{grid-template-columns:minmax(235px,.8fr) minmax(0,1.2fr);gap:14px}.panel-pad{padding:17px}.metric{padding:11px 8px}.vol{display:none}.hero-art{width:280px}.nav{gap:15px}}
+@media(max-width:670px){.wrap{width:calc(100% - 28px)}.topinner{height:61px}.wordmark{font-size:24px}.brandmark{width:28px;height:35px}.nav a{display:none}.nav{gap:0}.nav .btn{font-size:13px;padding:8px 10px}.hero-inner{min-height:180px;gap:0}.hero-copy{padding:23px 0 25px;max-width:100%}.hero-copy p{font-size:15px;max-width:340px}.hero-art{width:130px;height:145px;position:absolute;right:-35px;top:1px;opacity:.38;pointer-events:none}.hero-copy .eyebrow{font-size:10px;letter-spacing:1.4px}.hero h1{font-size:43px;letter-spacing:-2.5px;margin:8px 0}.hero-copy p{max-width:290px}main{padding-top:23px}.section-heading{display:block;margin-bottom:12px}h2{font-size:27px}.section-heading p{font-size:14px}.dough-options{gap:7px}.dough-card{display:flex;padding:10px 8px;min-height:82px;border-radius:10px;text-align:left;gap:6px}.dough-card .sketch{width:32px;height:32px;display:block;margin:0;flex:none}.card-copy{padding:0 7px 0 0}.card-title{font-size:17px;margin:0;letter-spacing:-.6px}.card-desc{font-size:12px;line-height:1.25;margin-top:3px}.radio{width:11px;height:11px;top:7px;right:7px}.dough-card[aria-pressed="true"] .radio{border-width:3.5px}.workspace{display:block;margin-top:17px}.results{margin-top:15px}.panel-pad{padding:17px}.panel-head h2,.guide-intro h2{font-size:24px}.field{margin-top:14px}.steps{grid-template-columns:1fr;gap:13px}.guide-box{padding:17px}.guide-intro{align-items:start;flex-wrap:wrap}.sauce-content{grid-template-columns:1fr;gap:8px}.metric strong{font-size:25px}.metric-label{font-size:12px}.vol{display:none}td,th{font-size:13px}.stage-head h3{font-size:19px}.stage-note{font-size:12px}}
+@media(max-width:360px){.vol{display:none}.wordmark{font-size:21px}.brand{gap:6px}.metric{padding:9px 5px}.metric strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{body{background:white;color:#172217;font-size:11pt}.topbar,.hero,.dough-options,.settings,.section-heading,.result-actions,.live,.segment,.sauce-box,footer,.link-button,dialog{display:none!important}.wrap{width:100%}main{padding:0}.workspace{display:block;margin:0}.panel,.guide-box{box-shadow:none;border:0}.panel-pad,.guide-box{padding:8px 0}.guide{margin-top:15px}.guide-intro{margin-bottom:5px}.steps{display:block}.step{break-inside:avoid;margin-top:8px}.recipe-stage,.metrics{break-inside:avoid}.vol{display:table-cell}td{padding:4px 0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topinner">
+    <a class="brand" href="#calculator" aria-label="Pete’s Doughs home">
+      <svg class="brandmark" viewBox="0 0 255.02 309.6" fill="currentColor" aria-hidden="true">
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path d="M34.94,265.16c-5.95-2.82-8.7-.06-11.12-3.02,1.65-13.14-5.15-22.46-2.87-39,1.09-7.87.06-15.54-.8-23.46l-1.27-11.78-2.69-22.58c-.26-2.21-2.06-4.85-1.19-7.13.67-1.74,2.29-4.69,1.78-6.23l-3.29-9.91-10.7-23.85c-.97-2.16-1.83-6.15-1.97-8.46L.05,96.76c-.39-6.48,1.56-13.21,4.25-19.18l6.66-14.76c1.4-3.1,3.59-5.38,5.69-7.99l5.76-7.19,8.81-9c2.64-2.7,5.24-2.17,8.17-1.32,1.51.44,3.72.47,4.53,1.37,3.25,3.63-2.82,6.77-.15,15.58l3.55,11.72c.43,1.43,3.2,3.07,4.95,3.92l3.7-6.62c1.74-4.85.27-10.16-.38-15.06-.87-6.54-2.55-12-6.72-17.34-1.69-2.16-5.05-6.32-4.14-9.18l4.23-9.46c.8-1.79,4.72-4.05,6.47-3.59,2.43.63,6.3,2.01,8.06,3.33l10.39,7.81,10.78,8.54,11.69,9.26c4.54,3.6,8.1,7.37,12.29,12.38,2.32-4.69,4.06-9.78,4.07-15.11,0-2.41-1.63-6.86-.28-8.79l4.58-6.48,5.16-3.72c3.67.99,8.77,2.49,10.53,6.05l5.02,10.16c3.53,9.33,7.58,17.85,14.06,25.35.78-4.89,1.82-8.34,3.63-12.27,3.12-6.79-.84-12.69,13.42-28.18,1.78-1.93,3.06-2.94,5.25-4.21l17.31-10.05,5.57-2.12c3.42-1.31,5.71-.5,8.2,1.65,1.76,1.51,4.43,3.53,4.78,5.98.15,1.08-1.77,2.77-2.76,3.3-4.37,10.9-5.16,23.08-4.69,34.82.16,4,1,6.79,1.69,10.58l1.76,9.68,1.27,8.25c3.56-4.69,5.74-9.2,8.14-14.42s4.38-10,5.89-15.85l5.3-6.67,5.03-2.21c11.07-1.3,13.83,18.52,16.33,30.37l5.76,27.25.31,4.75c1.67,7.99,1.24,15.55-.6,23.45-.95,4.05.32,8.99-.23,13.04-.9,6.55-4.45,11.94-6.98,18.03l-2.51,9.66c-1.11,1.39-2.89,3.25-3.06,5.19l-4.03,47.38-.19,9.41-3.01,5.54.84,3.23c.17.65-1.2,1.82-1.75,2.25l-6.87,5.44c-2.5,1.98-4.95,3.7-7.99,5.02l-6.59,2.86-7.13,4.09-11.36,7.44-13.3,10.36-9.95,6.57c-2.83,1.87-5.46,2.89-8.24,4.91l-17.51,12.72-6.89,6.68c-3.86,5.77-9.39,9.69-16.58,7.72l-1.15-5.26-4.43,1.54c-2.51.87-5.84-2.33-8.07-3.34-2.86-1.29-4.51-2.34-6.68-4.32-2.43-2.22-5.51-4.3-8.22-6.09l-6.2-4.08c-6.84-4.51-15.77-6.14-24.53-12.09-4.8-3.25-10.56-3.06-15.69-5.49l-10.15-4.8ZM23.85,116.57c3.93,7.05,6.77,14.19,8.77,22.25l4.89-3.48,5.56-3.73,11.02-6.34c12.59-7.24,24.75-14.97,39.11-18.24,16.44-3.74,32.58-6.15,49.36-5.22l25.72,3.1c5.6.68,10.9,4.36,16.14,6.54l10.17,4.23c3.23,1.34,6.36,3.05,8.85,5.63l26.8,27.86c8.34-11.92,1.79-22.19,5.95-32.3l.22-5.66c-.97-11.25-3.41-21.77-5.91-32.67l-1.66-7.2-2.7,5.24-15.01,12.1c-.78.63-1.51,3.02-1.87,4.01-5.89,5.86-18.64,8.63-19.56,1.81l-1.69-12.47c-.8-5.93-1.31-11.35-3.17-16.98-1.3-3.95-2.15-8.86-1.82-13.07l2.24-28.54c-5.85,1.47-7.6,6.27-8.13,11.55-.39,3.88-3.55,7.92-4.29,11.83l-1.84,9.8c-.85,4.52-2.64,8.6-4.4,12.84l-5.32,12.85c-1.84,4.46-7.34,7.05-11.69,7.94l-5.5-2.03c-1.81-.67-2.15-4.36-3.02-5.89l-8.94-15.75-7.03-10.99c-9.01,7.03-8.61,14.87-11.38,17.75l-6.83,7.09-8.13-1.12-4.14-9.09-3.32-5.72c-2.99-5.15-5.34-9.57-10.31-13.09l-5.65-4.02c.45,7.86-.69,13.39-4.34,19.3l-5.51,8.93c-1.63,2.64-2.07,5.69-2.86,8.92-.9,3.65-3.89,7.07-6,10.16-2.5,3.68-6.29,4.53-10.12,1.98-2.16-1.44-3.67-3.37-4.89-5.86-1.37-2.77-4.02-4.4-6.42-6.62-2.19-2.03-4.84-6.13-5.52-8.89l-2.54-10.33c-15.58,11.38-12.16,35.64-3.27,51.6ZM126.92,211.77l4.05,4,9.19-6.5,44.73-29.36,8.57-5.77,22.28-12.93-21.09-23.18c-3.92-4.3-8.21-6.82-13.62-8.89l-13.49-5.16c-7.54-2.89-14.29-4.52-22.4-5.23-18.79-1.65-37.18.23-55.38,5.43-5.7,1.63-11.13,3.18-16.26,6.16l-17.33,10.09-16.94,10.63,2.29,3.32,24.38,16.63,21.39,12.47c7.12,4.15,13.18,9.22,19.99,13.78l12.94,8.68c2.5,1.68,4.4,3.58,6.69,5.84ZM135.94,283.82l21.96-15.05,13.92-9.21,6.44-4.92,21.22-14.92,13-7.51c5.06-2.92,6.45-5.89,7-11.74l1.4-14.96,2.37-27.18.35-6.81-14.91,8.32-20.94,12.94-12.22,7.91-12.98,8.57-11.68,7.79-12.49,9.25-3.49,3.79.29,34.49.76,19.22ZM101.08,273.6l13.9,11.19c.91.74,2.84,1.4,4.19,1.7l-.86-15.68.07-7.99-.65-30.5-14.62-10.07-22.76-16.73c-10.13-6.45-20.46-11.8-30.17-18.75l-15.48-11.08,2.71,22.45c.82,6.81-.64,13.55-.71,20.48l-.08,7.88c-.05,4.33,1.5,8.64,2.45,13.02.22,1.03.04,3.4.84,3.76l2.85,1.32c3.04,2.22,6.13,3.24,9.59,4.17,8.38,2.25,15.5,6.57,22.66,11l10.94,5.11c5.12,2.39,10.56,5.03,15.14,8.72Z"/>
+      <path d="M216.78,124.02c-1.44,2.42-7.21,2.2-8.56-.07l-3.34-5.59c1.94-1.96,3.02-4.72,2.97-7.98l8.69-10.91,1.23-3.09c.31-.77,2.73-1.08,3.3-.48l5,5.21c.53,5.03-1.79,10.28-4.4,14.67l-4.89,8.23Z"/>
+      <path d="M81.92,98.14c-.43,1.78-2.25,5.4-4.24,6.08-2.24.76-6.89.14-8.79-.96-4.88-3.89-4.13-10.94-.41-15.3l6.63-7.77,5.53.63c3.73,1.51,4.14,5.42,3.33,8.8l-2.04,8.52Z"/>
+      <path d="M93.64,164.96l-9.08-.16-11.23-1.25c-5.82-.65-11.54-4.73-11.72-11.4-.18-6.74,7.46-13.68,13.82-17.7,9.3-5.88,25-7.11,35.07-2.79,2.12.91,4.93,3.59,6.83,5.03,4.02,3.04,6.73,6.92,8.01,11.47,1.07,3.8-.77,6.04-3.92,7.88l-6.69,3.91c-6.24,3.65-13.65,4.47-21.09,5.01ZM105.32,150.13c.3-.89.57-3.2-.1-3.62s-1.96-.79-3.12-1.1c-8.63-2.29-14.22-3.58-20.85,1.9-.37.3-.78,2.28-.34,2.45l1.96.76c7.43,1.87,15.08,1.22,22.45-.4Z"/>
+      <path d="M187.9,164.12c-1.05,4.96-12.26,8.76-18.79,10.91-4.18,1.38-8,2.44-12.53,2.06-7-.59-16.93-3.42-19.81-7.71-3.87-5.76,3.23-16.3,14.53-20.23,4.91-1.71,10.51-3.51,15.49-1.87,8.57,2.81,9.66-.62,18.07,10.56,1.22,1.62,3.4,4.56,3.04,6.28ZM166.25,161.93l-6.12-1.2c-2.48-.49-5.65.78-6.82,2.79,4.74,2,8.68,1.24,12.94-1.59Z"/>
+    </g>
+  </g>
+</svg>
+      <span class="wordmark">Pete’s Doughs</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#calculator">Calculator</a><a href="#guide">Baking guide</a>
+      <button class="btn btn-dark" id="share"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg>Share recipe</button>
+    </nav>
+  </div>
+</header>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">Pizza dough calculator</div>
+      <h1 id="hero-title">Dough, dialed in.</h1>
+      <p>Choose a dough method, set your pizza size and get the exact weights for your next bake.</p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 410 265" aria-hidden="true" id="pizza-art"></svg>
+  </div>
+</section>
+<main class="wrap" id="calculator">
+  <section aria-labelledby="choose-title">
+    <div class="section-heading"><div><h2 id="choose-title">Choose your dough</h2><p>Four methods, one calculator.</p></div></div>
+    <div class="dough-options" role="group" aria-label="Dough method">
+      <button class="dough-card" data-method="straight" aria-pressed="true">
+        <svg class="sketch" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 38c2 15 11 23 27 24 16-1 25-9 27-24M9 38c0-5 12-9 27-9s27 4 27 9-12 9-27 9S9 43 9 38Z"/><path d="M17 34c2-9 10-16 19-16 12 0 21 7 23 17M25 24c6-4 14-5 21-2M16 46c4 6 9 10 16 12m-10-9 7 6m1-4 6 5"/></svg>
+        <span class="card-copy"><span class="card-title">Straight</span><span class="card-desc">Direct mix · 2–3 days</span></span><span class="radio"></span>
+      </button>
+      <button class="dough-card" data-method="poolish" aria-pressed="false">
+        <svg class="sketch" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 30h46l-4 29c-1 4-37 4-38 0l-4-29Zm-3 0h52M16 41c8-3 13 3 21 0s13-2 19 0M18 55h36M24 35h3m15 12h4m-18 3h2"/><circle cx="26" cy="21" r="3"/><circle cx="43" cy="16" r="4"/><circle cx="50" cy="24" r="2"/><path d="M33 12v4m-2-2h4"/></svg>
+        <span class="card-copy"><span class="card-title">Poolish</span><span class="card-desc">Liquid preferment · 3–4 days</span></span><span class="radio"></span>
+      </button>
+      <button class="dough-card" data-method="biga" aria-pressed="false">
+        <svg class="sketch" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 39c3 14 12 22 27 23 15-1 24-9 27-23M9 39c0-5 12-9 27-9s27 4 27 9-12 9-27 9S9 44 9 39Z"/><path d="m15 36 6-9 7 1 5-8 8 3 5-2 8 7 4 8M22 29l6 5 8-5 6 4 7-5M31 21l4 6m-14 8 4 5m10-9 2 8m10-4 6 5M17 47c5 6 10 9 16 11m-8-7 6 5"/></svg>
+        <span class="card-copy"><span class="card-title">Biga</span><span class="card-desc">Stiff preferment · 3–4 days</span></span><span class="radio"></span>
+      </button>
+      <button class="dough-card" data-method="sourdough" aria-pressed="false">
+        <svg class="sketch" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20h32m-29 0v5l-5 7v24c0 5 36 5 36 0V32l-5-7v-5M19 15h34v5H19zM19 40c6-4 11 3 18 0s11-2 16 0M23 53h26"/><circle cx="29" cy="33" r="2"/><circle cx="42" cy="35" r="2.5"/><circle cx="32" cy="47" r="2"/><path d="M39 9v3m-2-1h4"/></svg>
+        <span class="card-copy"><span class="card-title">Sourdough</span><span class="card-desc">Natural starter · 2–4 days</span></span><span class="radio"></span>
+      </button>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="panel settings" aria-labelledby="settings-title">
+      <div class="panel-pad">
+        <div class="panel-head"><h2 id="settings-title">Batch settings</h2><button id="reset" class="link-button">Reset</button></div>
+        <div class="field">
+          <label for="diameter">Pizza diameter (inches)</label>
+          <div class="size-control">
+            <input id="diameter" type="number" min="6" max="24" step="0.5" value="14" inputmode="decimal">
+            <div class="size-presets" role="group" aria-label="Quick pizza sizes">
+              <button class="preset" data-size="10" aria-pressed="false">10</button><button class="preset" data-size="12" aria-pressed="false">12</button><button class="preset" data-size="14" aria-pressed="true">14</button><button class="preset" data-size="16" aria-pressed="false">16</button>
+            </div>
+          </div>
+          <p class="field-hint">Enter a custom size from 6 to 24 inches.</p>
+        </div>
+        <div class="field">
+          <label for="count">Number of pizzas</label>
+          <div class="stepper"><button id="minus" aria-label="One fewer pizza">−</button><input id="count" type="number" min="1" max="50" step="1" value="3" inputmode="numeric"><button id="plus" aria-label="One more pizza">+</button></div>
+        </div>
+        <div class="field">
+          <label for="crust">Crust thickness</label>
+          <select id="crust"><option value="extra">Extra thin (NY-style)</option><option value="thin" selected>Thin (NY-style)</option><option value="medium">Medium</option><option value="thick">Thick</option></select>
+        </div>
+        <div class="field" id="sourdough-settings" hidden>
+          <label for="build">Sourdough build</label>
+          <select id="build"><option value="direct">Direct ripe starter</option><option value="liquid">Liquid levain · 100% hydration</option><option value="stiff">Stiff levain · 50% hydration</option></select>
+          <p class="field-hint">All builds use a 100% hydration seed starter and no added yeast.</p>
+          <label class="check"><input id="sweet" type="checkbox" checked><span>Include sugar<small>Optional, 0.5% of total flour for browning.</small></span></label>
+        </div>
+        <div class="divider"></div>
+        <div class="field">
+          <label for="sauce">Sauce preference</label>
+          <select id="sauce"></select>
+        </div>
+        <div class="field">
+          <label for="cheese">Cheese preference</label>
+          <select id="cheese"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="cheesy">Take it cheesy</option></select>
+        </div>
+        <div class="divider"></div>
+        <label class="check"><input id="oil" type="checkbox" checked><span>Include oil<small>For mixer batches, as in the original recipe.</small></span></label>
+        <label class="check"><input id="allowance" type="checkbox" checked><span>5% handling allowance<small>Extra dough to cover bowl and handling loss.</small></span></label>
+      </div>
+    </section>
+    <section class="panel results" aria-labelledby="results-title">
+      <div class="panel-pad">
+        <div class="panel-head"><h2 id="results-title">Your dough recipe</h2><span class="live">Live recipe</span></div>
+        <div class="metrics">
+          <div class="metric"><span class="metric-label">Total dough</span><strong id="total">—</strong></div>
+          <div class="metric"><span class="metric-label">Per dough ball</span><strong id="ball">—</strong></div>
+          <div class="metric"><span class="metric-label">Hydration</span><strong id="hydration">75<span>%</span></strong></div>
+        </div>
+        <div id="stages"></div>
+        <div class="divider"></div>
+        <div class="topping-head">
+          <h3 class="subhead">Toppings</h3>
+          <div class="segment" role="group" aria-label="Topping quantity view"><button data-view="pizza" aria-pressed="true">Per pizza</button><button data-view="batch" aria-pressed="false">Whole batch</button></div>
+        </div>
+        <table aria-label="Topping quantities"><thead><tr><th>Ingredient</th><th>Weight</th><th class="vol">Approx. volume</th></tr></thead><tbody id="toppings"></tbody></table>
+        <p class="table-note">Volumes are estimates. Weigh ingredients for the most consistent results.</p>
+        <div class="result-actions"><button class="btn" id="print"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 16H4V9h16v7h-3M7 14h10v7H7zM16 11h1"/></svg>Print recipe</button><span class="field-hint" id="batch-caption"></span></div>
+      </div>
+    </section>
+  </div>
+  <section class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide-box">
+      <div class="guide-intro"><h2 id="guide-title">Baking guide</h2><span class="time-tag" id="guide-time"></span></div>
+      <div class="steps" id="steps"></div>
+    </div>
+    <aside class="research" id="research" hidden>
+      <strong>Sourdough formula notes</strong>
+      <p>This adaptation keeps the sheet’s 75% hydration and 2.2% salt. The starter supplies 15% of the total flour. The remaining flour is 80% bread flour and 5% whole wheat, measured against total flour. The seed starter is assumed to contain equal weights of flour and water. Replace the whole wheat with bread flour if desired. Fermentation times are estimates, so watch the dough.</p>
+      <p>Research and technique from <a href="https://www.theperfectloaf.com/sourdough-pizza-dough-and-recipes/" target="_blank" rel="noopener noreferrer">The Perfect Loaf</a> and <a href="https://www.kingarthurbaking.com/recipes/sourdough-pizza-crust-recipe" target="_blank" rel="noopener noreferrer">King Arthur Baking</a>. This is an adapted formula and has not been bake-tested.</p>
+    </aside>
+    <details class="sauce-box">
+      <summary>Classic NYC-style sauce</summary>
+      <div class="sauce-content">
+        <ul><li>28 oz canned tomatoes</li><li>5 g salt</li><li>12 g sugar</li><li>1 g oregano</li></ul>
+        <p>Combine and blend. This is the base sauce recipe from the sheet. Scale it to the amount of sauce in your topping list. For a chunkier sauce, pulse briefly.</p>
+      </div>
+    </details>
+  </section>
+  <p id="announce" class="sr-only" aria-live="polite"></p>
+</main>
+<footer><div class="wrap footer-inner"><span>Pete’s Doughs</span><span>Weights in grams · Built for home pizza makers</span></div></footer>
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <h2 id="share-title">Share this recipe</h2><p id="share-description">Copy the link to share your current dough and batch settings.</p>
+  <label for="share-value" id="share-label">Recipe link</label><textarea id="share-value" readonly rows="4"></textarea>
+  <div class="dialog-actions"><button class="btn" id="close-share">Close</button><button class="btn btn-dark" id="copy-share">Copy link</button></div>
+  <p id="copy-status" role="status" style="margin:8px 0 0"></p>
+</dialog>
+<script>
+/* MODEL START */
+const METHODS = {
+  straight:{name:"Straight",yeast:0.0025,reference:1.8645},
+  poolish:{name:"Poolish",yeast:0.002,reference:1.814},
+  biga:{name:"Biga",yeast:0.00225,reference:1.81425},
+  sourdough:{name:"Sourdough",reference:1.814}
+};
+const DENSITIES={extra:0.079,thin:0.0832,medium:0.091,thick:0.1};
+const SAUCE={straight:{low:0.62,medium:0.72,high:0.82,extra:0.92,danger:1.02},preferment:{low:0.7,medium:0.8,high:0.9,danger:1.05}};
+const CHEESE={low:0.55,medium:0.685,high:0.785,cheesy:0.905};
+function calculate(s){
+  const method=METHODS[s.method];
+  const area=Math.PI*Math.pow(s.diameter/2,2);
+  const ball=area*DENSITIES[s.crust]*28.35;
+  const total=ball*s.count*(s.allowance?1.05:1);
+  const straight=s.method==="straight", sour=s.method==="sourdough";
+  const row=(name,grams,percent,volume="")=>({name,grams,percent,volume});
+  let flour,water,stages;
+  if(sour){
+    // All flour and water in the 100% hydration seed count toward the formula.
+    flour=total/(1+0.75+0.022+(s.oil?0.03:0)+(s.sweet?0.005:0));
+    water=flour*0.75;
+    const salt=flour*0.022;
+    const finish=[row("Salt",salt,2.2,(salt/2.8).toFixed(2)+" tsp*")];
+    if(s.sweet){const sugar=flour*0.005;finish.push(row("Sugar",sugar,0.5,(sugar/4).toFixed(2)+" tsp"));}
+    if(s.oil){const oil=flour*0.03;finish.push(row("Oil",oil,3,(oil/14).toFixed(2)+" tbsp"));}
+    const finalFlours=[row("Bread / high-gluten flour",flour*0.80,80),row("Whole wheat flour",flour*0.05,5)];
+    if(s.build==="direct"){
+      stages=[{title:"Dough ingredients",note:"Whole batch",rows:[
+        ...finalFlours,row("Ripe starter (100% hydration)",flour*0.30,30),
+        row("Additional water",flour*0.60,60),...finish]}];
+    }else{
+      const stiff=s.build==="stiff";
+      const seed=flour*(stiff?0.03:0.06), addedFlour=flour*(stiff?0.135:0.12);
+      const addedWater=flour*(stiff?0.06:0.12), levain=seed+addedFlour+addedWater;
+      stages=[{title:stiff?"Stiff levain":"Liquid levain",note:stiff?"50% hydration":"100% hydration",rows:[
+        row("Ripe seed starter (100% hydration)",seed,stiff?3:6),row("Bread flour",addedFlour,stiff?13.5:12),
+        row("Water",addedWater,stiff?6:12)]},
+        {title:"Final mix",note:"Add to the levain",rows:[
+          {...row("All prepared levain",levain,null),reuse:true},...finalFlours,
+          row("Additional water",flour*(stiff?0.675:0.60),stiff?67.5:60),...finish]}];
+    }
+  }else{
+    const flourRatio=straight?1.05:1;
+    // Normalize the straight recipe to the actual sum of its ingredients.
+    const ratio=straight ? flourRatio*(1+0.75+0.022+method.yeast+0.01+(s.oil?0.03:0)) : method.reference-(s.oil?0:0.03);
+    const base=total/ratio;
+    flour=base*flourRatio;water=flour*0.75;
+    const salt=flour*0.022, yeast=flour*method.yeast, malt=flour*0.01, oil=flour*0.03;
+    const finish=[row("Salt",salt,2.2,(salt/2.8).toFixed(2)+" tsp*"),row("Diastatic malt or sugar",malt,1,(malt/2).toFixed(2)+" tsp")];
+    if(s.oil)finish.push(row("Oil",oil,3,(oil/14).toFixed(2)+" tbsp"));
+    if(straight){
+      stages=[{title:"Dough ingredients",note:"Whole batch",rows:[
+        row("Main flour (high gluten)",base,100/1.05),row("Secondary flour",base*0.05,5/1.05),
+        row("Water",water,75),row("Instant yeast",yeast,0.25,(yeast/3).toFixed(2)+" tsp"),...finish]}];
+    }else{
+      const preFlour=flour*0.20, preWater=flour*(s.method==="poolish"?0.20:0.10);
+      const preTotal=preFlour+preWater+yeast;
+      stages=[{title:method.name+" preferment",note:s.method==="poolish"?"100% hydration":"50% hydration",rows:[
+        row("Flour",preFlour,20),row("Water",preWater,s.method==="poolish"?20:10),
+        row("Instant yeast",yeast,method.yeast*100,(yeast/3).toFixed(2)+" tsp")]},
+        {title:"Final mix",note:"Add to the preferment",rows:[
+          {...row("All prepared "+s.method,preTotal,null),reuse:true},
+          row("Main flour",flour*0.80,80),row("Additional water",water-preWater,s.method==="poolish"?55:65),...finish]}];
+    }
+  }
+  const toppingBase=ball*1.05/method.reference;
+  const sauce=toppingBase*SAUCE[straight?"straight":"preferment"][s.sauce];
+  const cheese=toppingBase*CHEESE[s.cheese];
+  const toppings=[{name:"Sauce",grams:sauce,volume:(sauce/29.57).toFixed(1)+" fl oz"},
+    {name:"Main cheese",grams:cheese,volume:(cheese/113).toFixed(2)+" cups"},
+    {name:straight?"Secondary cheese":"Grated hard cheese",grams:straight?0:10,volume:straight?"—":"10 g"}];
+  return {total,ball,flour,water,stages,toppings};
+}
+/* MODEL END */
+const GUIDES={
+  straight:{time:"About 2–3 days",steps:[
+    ["Day 1","Mix & ball","Mix everything except salt for 1–2 minutes. Add salt, cover and rest 20 minutes. Knead 3–5 minutes until smooth, aiming for 70°F dough.","Bulk ferment until 10–20% larger, about 1–2 hours. Fold every 30 minutes if needed. Divide into balls and rise about 25% at room temperature, roughly 1 hour."],
+    ["Cold ferment","Rest in the fridge","Refrigerate the dough balls for 48–72 hours. The sheet recommends 48 hours."],
+    ["Bake day","Stretch & bake","Check the balls 3–4 hours before baking. If they spring back quickly, leave them out. If they’re already airy and slow to spring back, chill until 1–2 hours before baking.","Preheat a baking steel for 60 minutes at your oven’s highest setting. Stretch, top and bake about 4.5–6 minutes. Rotate if using the broiler."]
+  ]},
+  poolish:{time:"About 3–4 days",steps:[
+    ["Day 1","Build the poolish","Mix the poolish flour, water and yeast. Let rise 2.5–4 hours until 2–2.5 times its size, active and just before it starts to sink."],
+    ["Day 2","Mix & bulk ferment","Add the remaining ingredients except salt. Mix 2–3 minutes, add salt and rest 20 minutes. Knead about 5 minutes, aiming for 70°F dough.","Fold after 20 minutes and continue until the dough rises 10–20%. Refrigerate for 24 hours."],
+    ["Day 3","Ball & chill","Divide into balls. Let rise about 25% at room temperature, roughly 1–3 hours. Refrigerate 24–48 hours, with 24 hours ideal."],
+    ["Day 4","Stretch & bake","Check dough 3–4 hours before baking. Chill again until 1–2 hours before baking if already airy. Preheat your steel for 60 minutes at the highest oven setting. Stretch, top and bake about 3.5–5 minutes."]
+  ]},
+  sourdough:{time:"About 2–4 days",steps:[
+    ["Mix day","Mix & ferment","Use a lively, freshly fed starter. Mix it with the flour and most of the water. Add salt and any selected sugar and oil, then work in the remaining water.","Cover and ferment around 72–76°F until roughly 30–50% larger and lightly bubbly. Start checking after 3 hours. Fold every 30 minutes if the dough needs strength."],
+    ["Cold proof","Ball & chill","Divide into balls using the per-ball weight. Cover and refrigerate for 24–48 hours. Check earlier if the dough is expanding quickly."],
+    ["Bake day","Stretch & bake","Take out 2–4 hours before baking, watching for soft, puffy dough. Preheat a steel for about 60 minutes at the oven’s highest setting. Stretch and top the dough. Start checking the bake at 5 minutes and continue until the crust is browned and the base is crisp."]
+  ]},
+  biga:{time:"About 3–4 days",steps:[
+    ["Day 1","Build the biga","Mix the biga flour, water and yeast until no dry flour remains. The mixture should be stiff and shaggy. Rise 6–8 hours until roughly doubled and domed."],
+    ["Day 2","Mix & bulk ferment","Combine the final mix ingredients. Mix 1–2 minutes, cover and rest 20 minutes. Knead about 5 minutes, aiming for 70°F dough.","Fold after 20 minutes and continue until the dough rises 10–20%. Refrigerate for 24 hours."],
+    ["Day 3","Ball & chill","Divide into balls. Let rise about 25% at room temperature, roughly 1–3 hours. Refrigerate 24–48 hours, with 24 hours ideal."],
+    ["Day 4","Stretch & bake","Check dough 3–4 hours before baking. Chill again until 1–2 hours before baking if already airy. Preheat your steel for 60 minutes. Stretch, top and bake about 3.5–5 minutes at the highest oven setting."]
+  ]}
+};
+const $=id=>document.getElementById(id);
+const defaults={method:"straight",diameter:14,count:3,crust:"thin",sauce:"medium",cheese:"medium",oil:true,allowance:true,build:"direct",sweet:true};
+let state={...defaults},view="pizza";
+const grams=n=>n.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
+const whole=n=>Math.round(n).toLocaleString("en-US");
+const sauceLabels={low:"Low",medium:"Medium",high:"High",extra:"Extra high",danger:"Danger"};
+function setSauceOptions(){
+  const keys=state.method==="straight"?["low","medium","high","extra","danger"]:["low","medium","high","danger"];
+  if(!keys.includes(state.sauce))state.sauce="high";
+  $("sauce").replaceChildren(...keys.map(k=>{const o=document.createElement("option");o.value=k;o.textContent=sauceLabels[k];return o;}));
+  $("sauce").value=state.sauce;
+}
+function stageTable(stage){
+  return '<div class="recipe-stage"><div class="stage-head"><h3>'+stage.title+'</h3><span class="stage-note">'+stage.note+'</span></div>'+
+    '<table aria-label="'+stage.title+' ingredients"><thead><tr><th>Ingredient</th><th>Weight</th><th class="pct">Baker’s %</th><th class="vol">Approx. volume</th></tr></thead><tbody>'+
+    stage.rows.map(r=>'<tr'+(r.reuse?' class="reuse"':'')+'><td class="name">'+r.name+'</td><td class="weight">'+grams(r.grams)+' g</td><td class="pct">'+(r.percent===null?'—':Number(r.percent.toFixed(2))+'%')+'</td><td class="vol">'+(r.volume||'—')+'</td></tr>').join("")+
+    '</tbody></table></div>';
+}
+function render(){
+  const result=calculate(state);
+  document.querySelectorAll("[data-method]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.method===state.method)));
+  document.querySelectorAll("[data-size]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.size)===state.diameter)));
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
+  $("sourdough-settings").hidden=state.method!=="sourdough";
+  $("research").hidden=state.method!=="sourdough";
+  $("total").innerHTML=whole(result.total)+'<span>g</span>';
+  $("ball").innerHTML=whole(result.ball)+'<span>g</span>';
+  $("stages").innerHTML=result.stages.map(stageTable).join("")+
+    '<p class="table-note">Baker’s percentages are based on total flour. '+(state.oil?"Oil is included. ":"Oil is omitted. ")+(state.allowance?"Total includes 5% extra for handling.":"No handling allowance added.")+' '+(state.method!=="straight"?"Use the entire preferment in the final mix. ":"")+'</p>'+
+    '<p class="table-note">*Salt volume assumes Diamond Crystal kosher salt.</p>';
+  const multiplier=view==="batch"?state.count:1;
+  $("toppings").innerHTML=result.toppings.map(r=>'<tr><td class="name">'+r.name+'</td><td class="weight">'+grams(r.grams*multiplier)+' g</td><td class="vol">'+(r.name==="Grated hard cheese"?(10*multiplier)+' g':r.volume==="—"?'—':volumeScaled(r,multiplier))+'</td></tr>').join("");
+  $("batch-caption").textContent=state.count+" × "+state.diameter+"″ · "+METHODS[state.method].name;
+  $("minus").disabled=state.count<=1;$("plus").disabled=state.count>=50;
+  const guide=getGuide();$("guide-time").textContent=guide.time;
+  $("steps").innerHTML=guide.steps.map(g=>'<article class="step"><div class="step-kicker">'+g[0]+'</div><h3>'+g[1]+'</h3>'+g.slice(2).map(p=>'<p>'+p+'</p>').join("")+'</article>').join("");
+}
+function getGuide(){
+  const guide=GUIDES[state.method];
+  if(state.method!=="sourdough"||state.build==="direct")return guide;
+  const stiff=state.build==="stiff";
+  const build=[stiff?"Levain build":"Levain build",stiff?"Build the stiff levain":"Build the liquid levain",
+    "Mix the seed starter, flour and water shown in the levain table. Cover and keep around 72–76°F until expanded and aerated. Start checking after "+(stiff?"6–8":"4–6")+" hours. A slower starter may need longer."];
+  const mix=["Mix day","Mix & ferment","Add all the ripe levain to the final mix ingredients. Mix until cohesive, then knead or fold until the dough has strength.",guide.steps[0][3]];
+  return {time:"About 2–4 days",steps:[build,mix,...guide.steps.slice(1)]};
+}
+function volumeScaled(r,m){
+  if(m===1)return r.volume;
+  if(r.name==="Sauce")return (r.grams*m/29.57).toFixed(1)+" fl oz";
+  if(r.name==="Main cheese")return (r.grams*m/113).toFixed(2)+" cups";
+  return r.volume;
+}
+function sync(){
+  $("diameter").value=state.diameter;$("count").value=state.count;$("crust").value=state.crust;$("cheese").value=state.cheese;
+  $("oil").checked=state.oil;$("allowance").checked=state.allowance;$("build").value=state.build;$("sweet").checked=state.sweet;setSauceOptions();render();
+}
+function numericInput(id,key,min,max,integer){
+  const el=$(id);
+  el.addEventListener("input",()=>{let n=Number(el.value);if(el.value!==""&&Number.isFinite(n)&&n>=min&&n<=max&&(!integer||Number.isInteger(n))){state[key]=n;render();}});
+  el.addEventListener("change",()=>{let n=Number(el.value);if(!el.value||!Number.isFinite(n))n=state[key];n=Math.min(max,Math.max(min,n));if(integer)n=Math.round(n);state[key]=n;el.value=n;render();});
+}
+numericInput("diameter","diameter",6,24,false);numericInput("count","count",1,50,true);
+document.querySelectorAll("[data-method]").forEach(b=>b.addEventListener("click",()=>{state.method=b.dataset.method;setSauceOptions();render();$("announce").textContent=METHODS[state.method].name+" dough selected.";}));
+document.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{state.diameter=Number(b.dataset.size);$("diameter").value=state.diameter;render();}));
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;render();}));
+["crust","sauce","cheese","build"].forEach(k=>$(k).addEventListener("change",()=>{state[k]=$(k).value;render();}));
+["oil","allowance","sweet"].forEach(k=>$(k).addEventListener("change",()=>{state[k]=$(k).checked;render();}));
+[["minus",-1],["plus",1]].forEach(([id,delta])=>$(id).addEventListener("click",()=>{state.count=Math.min(50,Math.max(1,state.count+delta));$("count").value=state.count;render();}));
+$("reset").addEventListener("click",()=>{state={...defaults};view="pizza";sync();$("announce").textContent="Batch settings reset.";});
+$("print").addEventListener("click",()=>window.print());
+function recipeLink(){
+  const url=new URL(location.href);url.hash="";url.search="";
+  Object.entries(state).forEach(([k,v])=>url.searchParams.set(k,String(v)));return url.toString();
+}
+function recipeText(){
+  const r=calculate(state);
+  const lines=["Pete’s Doughs",METHODS[state.method].name+" · "+state.count+" × "+state.diameter+"″ · "+$("crust").selectedOptions[0].textContent,
+    "Total dough: "+grams(r.total)+" g | Per ball: "+grams(r.ball)+" g | Hydration: 75%"];
+  r.stages.forEach(stage=>{lines.push("",stage.title);stage.rows.forEach(row=>lines.push(row.name+": "+grams(row.grams)+" g"));});
+  lines.push("","Toppings per pizza");r.toppings.forEach(row=>lines.push(row.name+": "+grams(row.grams)+" g"));
+  lines.push("","Baking guide");getGuide().steps.forEach(step=>lines.push(step.join(" · ")));
+  return lines.join("\n");
+}
+$("share").addEventListener("click",()=>{
+  const offline=location.protocol==="file:";
+  $("share-description").textContent=offline?"Copy the recipe and send it to someone. To share the calculator itself, send them this HTML file.":"Copy the link to share your current dough and batch settings.";
+  $("share-label").textContent=offline?"Recipe text":"Recipe link";
+  $("share-value").value=offline?recipeText():recipeLink();
+  $("share-value").rows=offline?10:3;
+  $("copy-share").textContent=offline?"Copy recipe":"Copy link";
+  $("copy-status").textContent="";$("share-dialog").showModal();$("share-value").select();
+});
+$("close-share").addEventListener("click",()=>$("share-dialog").close());
+$("copy-share").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($("share-value").value);$("copy-status").textContent="Copied.";}
+  catch(e){$("share-value").select();const ok=document.execCommand("copy");$("copy-status").textContent=ok?"Copied.":"Select and copy the text above.";}
+});
+function readLink(){
+  const p=new URLSearchParams(location.search);
+  if(Object.hasOwn(METHODS,p.get("method")))state.method=p.get("method");
+  if(Object.hasOwn(DENSITIES,p.get("crust")))state.crust=p.get("crust");
+  if(Object.hasOwn(CHEESE,p.get("cheese")))state.cheese=p.get("cheese");
+  if(["direct","liquid","stiff"].includes(p.get("build")))state.build=p.get("build");
+  if(Object.hasOwn(SAUCE[state.method==="straight"?"straight":"preferment"],p.get("sauce")))state.sauce=p.get("sauce");
+  const d=Number(p.get("diameter")),c=Number(p.get("count"));
+  if(d>=6&&d<=24)state.diameter=d;if(Number.isInteger(c)&&c>=1&&c<=50)state.count=c;
+  ["oil","allowance","sweet"].forEach(k=>{if(p.get(k)==="true"||p.get(k)==="false")state[k]=p.get(k)==="true";});
+}
+readLink();sync();
+</script>
+<script>
+/* Hand-drawn pizza illustration */
+(function(){
+  const svg=document.getElementById("pizza-art");
+  const ns="http://www.w3.org/2000/svg";
+  let seed=114;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+  function el(tag,attrs,parent=svg){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));parent.appendChild(n);return n;}
+  const ink="#42543b",red="#a94b30",cx=226,cy=130;
+  function outline(radius,amp,phase){
+    let p="";for(let i=0;i<=180;i++){const a=i/180*Math.PI*2;const r=radius+amp*Math.sin(9*a+phase)+1.3*Math.sin(17*a+.8);p+=(i?"L":"M")+(cx+r*Math.cos(a)).toFixed(2)+" "+(cy+r*Math.sin(a)).toFixed(2);}return p+"Z";
+  }
+  el("path",{d:outline(112,2.8,.4),fill:"#d8b77c",stroke:ink,"stroke-width":2.2});
+  el("path",{d:outline(105,1.8,1),fill:"none",stroke:ink,"stroke-width":1});
+  el("path",{d:outline(96,1.6,2),fill:"#e9c58c",stroke:ink,"stroke-width":1.6});
+  el("path",{d:outline(91,1.8,3),fill:"#d77b50",stroke:ink,"stroke-width":1.1});
+  for(let i=0;i<115;i++){
+    const a=i/115*Math.PI*2;const r=98+rand()*4;
+    el("path",{d:"M"+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1)+"l"+(4*Math.cos(a+.5)).toFixed(1)+" "+(4*Math.sin(a+.5)).toFixed(1),stroke:ink,"stroke-width":.65,opacity:.65});
+  }
+  for(let i=0;i<180;i++){
+    const a=rand()*Math.PI*2,r=Math.sqrt(rand())*87;
+    el("circle",{cx:(cx+r*Math.cos(a)).toFixed(1),cy:(cy+r*Math.sin(a)).toFixed(1),r:(.55+rand()*1.05).toFixed(1),fill:rand()>.48?"#f1d39b":ink,opacity:.55});
+  }
+  const spots=[[0,0,0],[39,25,25],[-43,25,-30],[26,-45,60],[-33,-47,-15],[66,-15,38],[-8,65,15]];
+  spots.forEach(([x,y,rot])=>{
+    const g=el("g",{transform:"translate("+(cx+x)+" "+(cy+y)+") rotate("+rot+")"});
+    el("path",{d:"M-13 -4 Q-12 -13 -1 -14 Q10 -13 14 -5 Q17 5 8 12 Q-2 16 -11 8 Q-16 3 -13 -4Z",fill:red,stroke:ink,"stroke-width":1.25},g);
+    el("path",{d:"M-8 -5 Q-2 -10 6 -8 M-9 2 Q-5 8 2 9",fill:"none",stroke:"#edb18a","stroke-width":1.15,"stroke-linecap":"round"},g);
+    [[-4,-2],[5,0],[0,5]].forEach(([a,b])=>el("circle",{cx:a,cy:b,r:1.1,fill:"#e8ad7a"},g));
+  });
+  [[-58,-13,40],[5,-22,-25],[45,52,70],[-25,44,-45],[48,-61,25]].forEach(([x,y,rot])=>{
+    const g=el("g",{transform:"translate("+(cx+x)+" "+(cy+y)+") rotate("+rot+")"});
+    el("path",{d:"M0 15 Q-16 2 0 -16 Q15 -2 0 15Z",fill:"#77884e",stroke:ink,"stroke-width":1.1},g);
+    el("path",{d:"M0 15V-13m0 19-7-7m7 1 7-8m-7 2-5-6",fill:"none",stroke:ink,"stroke-width":.9},g);
+  });
+  // Fine registration marks and flour flecks outside the crust.
+  [[81,72],[105,154],[91,182],[120,35],[353,49],[369,173],[345,212],[104,102]].forEach(([x,y])=>{
+    el("path",{d:"M"+(x-4)+" "+y+"h8 M"+x+" "+(y-4)+"v8",stroke:ink,"stroke-width":.9,opacity:.6});
+  });
+  for(let i=0;i<38;i++){
+    const x=70+rand()*65,y=26+rand()*210;
+    el("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:(.5+rand()*1.1).toFixed(1),fill:ink,opacity:.4});
+  }
+  el("path",{d:"M86 215q24-7 42-24 M86 215l6-1m-6 1 3-5",fill:"none",stroke:ink,"stroke-width":1.1,opacity:.7});
+  el("text",{x:42,y:233,fill:ink,"font-size":11,"font-family":"Helvetica Neue,Arial,sans-serif"}).textContent="Pizza dough";
+})();
+</script>
+</body>
+</html>
