@@ -159,6 +159,7 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
 @media(max-width:360px){.brand-logo{width:132px}}
 .brand-icon{display:none;width:36px;height:47px;flex:none}
 @media(max-width:670px){.brand-logo{display:none}.brand-icon{display:block}}
+.field-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.field-row label{margin-bottom:0}.field-row output{font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}.hydration-control{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:10px;align-items:center}.hydration-control input[type=range]{width:100%;accent-color:var(--red)}.hydration-control input[type=number]{text-align:center;font-weight:700}.hydration-presets{display:flex;gap:5px;margin-top:8px}.hydration-presets .preset{min-width:0;padding:0;height:34px;font-size:13px}.hydration-presets .preset[aria-pressed="true"]{color:var(--red-dark);background:#fae9db;border-color:var(--red)}
 </style>
 <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
 <link rel="preload" href="./fonts/BricolageGrotesque.ttf" as="font" type="font/ttf" crossorigin>
@@ -298,6 +299,12 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
           <label for="crust">Crust thickness</label>
           <select id="crust"><option value="extra">Extra thin (NY-style)</option><option value="thin" selected>Thin (NY-style)</option><option value="medium">Medium</option><option value="thick">Thick</option></select>
         </div>
+        <div class="field hydration-field">
+          <div class="field-row"><label for="hydration-input">Hydration (60–100%)</label><output id="hydration-value" for="hydration-range">75%</output></div>
+          <div class="hydration-control"><input id="hydration-range" type="range" min="60" max="100" step="1" value="75" aria-label="Hydration percentage"><input id="hydration-input" type="number" min="60" max="100" step="1" value="75" aria-label="Hydration percentage"></div>
+          <div class="hydration-presets" role="group" aria-label="Hydration presets"><button class="preset" data-hydration="65" aria-pressed="false">65%</button><button class="preset" data-hydration="70" aria-pressed="false">70%</button><button class="preset" data-hydration="75" aria-pressed="true">75%</button><button class="preset" data-hydration="80" aria-pressed="false">80%</button><button class="preset" data-hydration="90" aria-pressed="false">90%</button><button class="preset" data-hydration="100" aria-pressed="false">100%</button></div>
+          <p class="field-hint" id="hydration-hint">Soft and airy · higher hydration gives a lighter crumb but a stickier dough.</p>
+        </div>
         <div class="field" id="sourdough-settings" hidden>
           <label for="build">Sourdough build</label>
           <select id="build"><option value="direct">Direct ripe starter</option><option value="liquid">Liquid levain · 100% hydration</option><option value="stiff">Stiff levain · 50% hydration</option></select>
@@ -381,8 +388,9 @@ function calculate(s){
   let flour,water,stages;
   if(sour){
     // All flour and water in the 100% hydration seed count toward the formula.
-    flour=total/(1+0.75+0.022+(s.oil?0.03:0)+(s.sweet?0.005:0));
-    water=flour*0.75;
+    const h=s.hydration/100;
+    flour=total/(1+h+0.022+(s.oil?0.03:0)+(s.sweet?0.005:0));
+    water=flour*h;
     const salt=flour*0.022;
     const finish=[row("Salt",salt,2.2,(salt/2.8).toFixed(2)+" tsp*")];
     if(s.sweet){const sugar=flour*0.005;finish.push(row("Sugar",sugar,0.5,(sugar/4).toFixed(2)+" tsp"));}
@@ -391,7 +399,7 @@ function calculate(s){
     if(s.build==="direct"){
       stages=[{title:"Dough ingredients",note:"Whole batch",rows:[
         ...finalFlours,row("Ripe starter (100% hydration)",flour*0.30,30),
-        row("Additional water",flour*0.60,60),...finish]}];
+        row("Additional water",flour*(h-0.15),Number(((h-0.15)*100).toFixed(2))),...finish]}];
     }else{
       const stiff=s.build==="stiff";
       const seed=flour*(stiff?0.03:0.06), addedFlour=flour*(stiff?0.135:0.12);
@@ -401,21 +409,22 @@ function calculate(s){
         row("Water",addedWater,stiff?6:12)]},
         {title:"Final mix",note:"Add to the levain",rows:[
           {...row("All prepared levain",levain,null),reuse:true},...finalFlours,
-          row("Additional water",flour*(stiff?0.675:0.60),stiff?67.5:60),...finish]}];
+          row("Additional water",flour*(h-(stiff?0.075:0.15)),Number(((h-(stiff?0.075:0.15))*100).toFixed(2))),...finish]}];
     }
   }else{
     const flourRatio=straight?1.05:1;
     // Normalize the straight recipe to the actual sum of its ingredients.
-    const ratio=straight ? flourRatio*(1+0.75+0.022+method.yeast+0.01+(s.oil?0.03:0)) : method.reference-(s.oil?0:0.03);
+    const h=s.hydration/100;
+    const ratio=straight ? flourRatio*(1+h+0.022+method.yeast+0.01+(s.oil?0.03:0)) : method.reference-(s.oil?0:0.03)+(h-0.75);
     const base=total/ratio;
-    flour=base*flourRatio;water=flour*0.75;
+    flour=base*flourRatio;water=flour*h;
     const salt=flour*0.022, yeast=flour*method.yeast, malt=flour*0.01, oil=flour*0.03;
     const finish=[row("Salt",salt,2.2,(salt/2.8).toFixed(2)+" tsp*"),row("Diastatic malt or sugar",malt,1,(malt/2).toFixed(2)+" tsp")];
     if(s.oil)finish.push(row("Oil",oil,3,(oil/14).toFixed(2)+" tbsp"));
     if(straight){
       stages=[{title:"Dough ingredients",note:"Whole batch",rows:[
         row("Main flour (high gluten)",base,100/1.05),row("Secondary flour",base*0.05,5/1.05),
-        row("Water",water,75),row("Instant yeast",yeast,0.25,(yeast/3).toFixed(2)+" tsp"),...finish]}];
+        row("Water",water,s.hydration),row("Instant yeast",yeast,0.25,(yeast/3).toFixed(2)+" tsp"),...finish]}];
     }else{
       const preFlour=flour*0.20, preWater=flour*(s.method==="poolish"?0.20:0.10);
       const preTotal=preFlour+preWater+yeast;
@@ -424,7 +433,7 @@ function calculate(s){
         row("Instant yeast",yeast,method.yeast*100,(yeast/3).toFixed(2)+" tsp")]},
         {title:"Final mix",note:"Add to the preferment",rows:[
           {...row("All prepared "+s.method,preTotal,null),reuse:true},
-          row("Main flour",flour*0.80,80),row("Additional water",water-preWater,s.method==="poolish"?55:65),...finish]}];
+          row("Main flour",flour*0.80,80),row("Additional water",water-preWater,s.hydration-(s.method==="poolish"?20:10)),...finish]}];
     }
   }
   const toppingBase=ball*1.05/method.reference;
@@ -461,7 +470,7 @@ const GUIDES={
   ]}
 };
 const $=id=>document.getElementById(id);
-const defaults={method:"straight",diameter:14,count:3,crust:"thin",sauce:"medium",cheese:"medium",oil:true,allowance:true,build:"direct",sweet:true};
+const defaults={method:"straight",diameter:14,count:3,crust:"thin",sauce:"medium",cheese:"medium",oil:true,allowance:true,build:"direct",sweet:true,hydration:75};
 let state={...defaults},view="pizza";
 const grams=n=>n.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
 const whole=n=>Math.round(n).toLocaleString("en-US");
@@ -484,6 +493,9 @@ function render(){
   document.querySelectorAll("[data-size]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.size)===state.diameter)));
   document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
   $("sourdough-settings").hidden=state.method!=="sourdough";
+  $("hydration-range").value=state.hydration;$("hydration-input").value=state.hydration;$("hydration-value").textContent=state.hydration+"%";$("hydration").innerHTML=state.hydration+"<span>%</span>";
+  document.querySelectorAll("[data-hydration]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.hydration)===state.hydration)));
+  const hydrationHint=state.hydration<=64?"Firmer and easier to handle · useful for very hot pizza ovens.":state.hydration<=69?"Balanced and manageable · a reliable range for most home ovens.":state.hydration<=75?"Soft and airy · higher hydration gives a lighter crumb but a stickier dough.":state.hydration===100?"Equal weights of flour and water. Expect a very loose dough suited to a pan.":state.hydration>80?"Very wet dough. Add water gradually and consider baking in a pan.":"Very soft and sticky · best with strong flour and confident handling.";$("hydration-hint").textContent=hydrationHint;
   $("total").innerHTML=whole(result.total)+'<span>g</span>';
   $("ball").innerHTML=whole(result.ball)+'<span>g</span>';
   $("stages").innerHTML=result.stages.map(stageTable).join("")+
@@ -512,7 +524,7 @@ function volumeScaled(r,m){
   return r.volume;
 }
 function sync(){
-  $("diameter").value=state.diameter;$("count").value=state.count;$("crust").value=state.crust;$("cheese").value=state.cheese;
+  $("diameter").value=state.diameter;$("count").value=state.count;$("crust").value=state.crust;$("cheese").value=state.cheese;$("hydration-range").value=state.hydration;$("hydration-input").value=state.hydration;
   $("oil").checked=state.oil;$("allowance").checked=state.allowance;$("build").value=state.build;$("sweet").checked=state.sweet;setSauceOptions();render();
 }
 function numericInput(id,key,min,max,integer){
@@ -520,7 +532,10 @@ function numericInput(id,key,min,max,integer){
   el.addEventListener("input",()=>{let n=Number(el.value);if(el.value!==""&&Number.isFinite(n)&&n>=min&&n<=max&&(!integer||Number.isInteger(n))){state[key]=n;render();}});
   el.addEventListener("change",()=>{let n=Number(el.value);if(!el.value||!Number.isFinite(n))n=state[key];n=Math.min(max,Math.max(min,n));if(integer)n=Math.round(n);state[key]=n;el.value=n;render();});
 }
-numericInput("diameter","diameter",6,24,false);numericInput("count","count",1,50,true);
+numericInput("diameter","diameter",6,24,false);numericInput("count","count",1,50,true);numericInput("hydration-input","hydration",60,100,true);
+$("hydration-range").addEventListener("input",()=>{state.hydration=Number($("hydration-range").value);render();});
+
+document.querySelectorAll("[data-hydration]").forEach(b=>b.addEventListener("click",()=>{state.hydration=Number(b.dataset.hydration);render();}));
 document.querySelectorAll("[data-method]").forEach(b=>b.addEventListener("click",()=>{state.method=b.dataset.method;setSauceOptions();render();$("announce").textContent=METHODS[state.method].name+" dough selected.";}));
 document.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{state.diameter=Number(b.dataset.size);$("diameter").value=state.diameter;render();}));
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;render();}));
@@ -536,7 +551,7 @@ function recipeLink(){
 function recipeText(){
   const r=calculate(state);
   const lines=["Pete’s Doughs",METHODS[state.method].name+" · "+state.count+" × "+state.diameter+"″ · "+$("crust").selectedOptions[0].textContent,
-    "Total dough: "+grams(r.total)+" g | Per ball: "+grams(r.ball)+" g | Hydration: 75%"];
+    "Total dough: "+grams(r.total)+" g | Per ball: "+grams(r.ball)+" g | Hydration: "+state.hydration+"%"];
   r.stages.forEach(stage=>{lines.push("",stage.title);stage.rows.forEach(row=>lines.push(row.name+": "+grams(row.grams)+" g"));});
   lines.push("","Toppings per pizza");r.toppings.forEach(row=>lines.push(row.name+": "+grams(row.grams)+" g"));
   lines.push("","Baking guide");getGuide().steps.forEach(step=>lines.push(step.join(" · ")));
@@ -561,6 +576,7 @@ function readLink(){
   if(Object.hasOwn(METHODS,p.get("method")))state.method=p.get("method");
   if(Object.hasOwn(DENSITIES,p.get("crust")))state.crust=p.get("crust");
   if(Object.hasOwn(CHEESE,p.get("cheese")))state.cheese=p.get("cheese");
+  const h=Number(p.get("hydration"));if(Number.isInteger(h)&&h>=60&&h<=100)state.hydration=h;
   if(["direct","liquid","stiff"].includes(p.get("build")))state.build=p.get("build");
   if(Object.hasOwn(SAUCE[state.method==="straight"?"straight":"preferment"],p.get("sauce")))state.sauce=p.get("sauce");
   const d=Number(p.get("diameter")),c=Number(p.get("count"));
