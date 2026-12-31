@@ -45,7 +45,7 @@ main{padding:34px 0 48px}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}
 h2{font:700 31px/1.15 "Bricolage Grotesque",var(--display);letter-spacing:-1.1px}
 .section-heading p,.subtext{font-size:15px;color:var(--muted)}
-.dough-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dough-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .dough-card{background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:16px;position:relative;text-align:left;display:flex;align-items:center;gap:13px;min-height:116px;transition:background .15s,border-color .15s,transform .15s}
 .dough-card:hover{border-color:#a5ad95;transform:translateY(-1px)}
 .dough-card[aria-pressed="true"]{border-color:var(--red);background:#fcf0e5;box-shadow:0 0 0 1px var(--red) inset}
@@ -257,7 +257,7 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
 </section>
 <main class="wrap" id="calculator">
   <section aria-labelledby="choose-title">
-    <div class="section-heading"><div><h2 id="choose-title">Choose your dough</h2><p>Four methods, one calculator.</p></div></div>
+    <div class="section-heading"><div><h2 id="choose-title">Choose your dough</h2><p>Five methods, one calculator.</p></div></div>
     <div class="dough-options" role="group" aria-label="Dough method">
       <button class="dough-card" data-method="straight" aria-pressed="true">
         <svg class="sketch" viewBox="0 0 80 76" aria-hidden="true" fill="none" stroke="#26382b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 43q4 21 29 24 25-1 33-24L9 43Z" fill="#a83d2c"/><path d="M8 42q1-5 9-7 1-11 13-15 11-8 23 1 10 3 12 13 7 2 8 8-1 7-31 10Q10 52 8 42Z" fill="#f5d99f"/><path d="M22 36q6-9 17-10m-21 19q10 5 24 4m-22 8 7 5m2-6 8 7m15-7 7-4" fill="none"/><path d="m39 30 3 2m8 0 3 3m-17 8 4 1" fill="none"/></svg>
@@ -275,13 +275,17 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
         <svg class="sketch" viewBox="0 0 80 76" aria-hidden="true" fill="none" stroke="#26382b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 23v6l-5 7v24q1 7 22 7t23-7V36l-5-7v-6Z" fill="#f5d99f"/><path d="M19 42q11-4 21 1 11 4 22-1v18q-2 6-22 6-21 0-21-6Z" fill="#a83d2c"/><path d="M20 17q20-5 40 0v7q-19 5-40 0Z" fill="#a83d2c"/><path d="m27 20 0 4m7-5v5m8-6v6m8-6v5m6-4v4m-31 30 5 5m4-5 4 6m11-8 6-3" fill="none"/><g fill="#f5d99f" stroke-width="2"><circle cx="30" cy="37" r="2.5"/><circle cx="46" cy="34" r="3"/><circle cx="51" cy="49" r="2"/></g><path d="m40 6 1 5m-4-2 6-1" fill="none"/></svg>
         <span class="card-copy"><span class="card-title">Sourdough</span><span class="card-desc">Natural starter · 2–4 days</span></span><span class="radio"></span>
       </button>
+      <button class="dough-card" data-method="focaccia" aria-pressed="false">
+        <svg class="sketch" viewBox="0 0 80 76" aria-hidden="true" fill="none" stroke="#26382b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="18" width="58" height="42" rx="6" fill="#a83d2c"/><path d="M18 29q10-8 20 0t24 0M18 43q10-8 20 0t24 0M18 55q10-8 20 0t24 0" stroke="#f5d99f"/><circle cx="28" cy="36" r="2.5" fill="#f5d99f"/><circle cx="49" cy="49" r="3" fill="#f5d99f"/><path d="M22 12h36" stroke="#26382b"/></svg>
+        <span class="card-copy"><span class="card-title">Focaccia</span><span class="card-desc">Hybrid sourdough · 1 kg pan</span></span><span class="radio"></span>
+      </button>
     </div>
   </section>
   <div class="workspace">
     <section class="panel settings" aria-labelledby="settings-title">
       <div class="panel-pad">
         <div class="panel-head"><h2 id="settings-title">Batch settings</h2><button id="reset" class="link-button">Reset</button></div>
-        <div class="field">
+        <div class="field pizza-only" id="pizza-diameter-field">
           <label for="diameter">Pizza diameter (inches)</label>
           <div class="size-control">
             <input id="diameter" type="number" min="6" max="24" step="0.5" value="14" inputmode="decimal">
@@ -291,11 +295,11 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
           </div>
           <p class="field-hint">Enter a custom size from 6 to 24 inches.</p>
         </div>
-        <div class="field">
+        <div class="field pizza-only" id="pizza-count-field">
           <label for="count">Number of pizzas</label>
           <div class="stepper"><button id="minus" aria-label="One fewer pizza">−</button><input id="count" type="number" min="1" max="50" step="1" value="3" inputmode="numeric"><button id="plus" aria-label="One more pizza">+</button></div>
         </div>
-        <div class="field">
+        <div class="field pizza-only" id="pizza-crust-field">
           <label for="crust">Crust thickness</label>
           <select id="crust"><option value="extra">Extra thin (NY-style)</option><option value="thin" selected>Thin (NY-style)</option><option value="medium">Medium</option><option value="thick">Thick</option></select>
         </div>
@@ -305,6 +309,11 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
           <div class="hydration-presets" role="group" aria-label="Hydration presets"><button class="preset" data-hydration="65" aria-pressed="false">65%</button><button class="preset" data-hydration="70" aria-pressed="false">70%</button><button class="preset" data-hydration="75" aria-pressed="true">75%</button><button class="preset" data-hydration="80" aria-pressed="false">80%</button><button class="preset" data-hydration="90" aria-pressed="false">90%</button><button class="preset" data-hydration="100" aria-pressed="false">100%</button></div>
           <p class="field-hint" id="hydration-hint">Soft and airy · higher hydration gives a lighter crumb but a stickier dough.</p>
         </div>
+        <div class="field" id="focaccia-settings" hidden>
+          <label for="focaccia-total">Batch weight (grams)</label>
+          <input id="focaccia-total" type="number" min="500" max="5000" step="10" value="1000" inputmode="numeric">
+          <p class="field-hint">Uses 100 g of 100% hydration starter per 1,000 g of dough.</p>
+        </div>
         <div class="field" id="sourdough-settings" hidden>
           <label for="build">Sourdough build</label>
           <select id="build"><option value="direct">Direct ripe starter</option><option value="liquid">Liquid levain · 100% hydration</option><option value="stiff">Stiff levain · 50% hydration</option></select>
@@ -312,17 +321,17 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
           <label class="check"><input id="sweet" type="checkbox" checked><span>Include sugar<small>Optional, 0.5% of total flour for browning.</small></span></label>
         </div>
         <div class="divider"></div>
-        <div class="field">
+        <div class="field pizza-only" id="sauce-field">
           <label for="sauce">Sauce preference</label>
           <select id="sauce"></select>
         </div>
-        <div class="field">
+        <div class="field pizza-only" id="cheese-field">
           <label for="cheese">Cheese preference</label>
           <select id="cheese"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="cheesy">Take it cheesy</option></select>
         </div>
         <div class="divider"></div>
-        <label class="check"><input id="oil" type="checkbox" checked><span>Include oil<small>Optional for mixer batches.</small></span></label>
-        <label class="check"><input id="allowance" type="checkbox" checked><span>5% handling allowance<small>Extra dough to cover bowl and handling loss.</small></span></label>
+        <label class="check pizza-only" id="oil-option"><input id="oil" type="checkbox" checked><span>Include oil<small>Optional for mixer batches.</small></span></label>
+        <label class="check pizza-only" id="allowance-option"><input id="allowance" type="checkbox" checked><span>5% handling allowance<small>Extra dough to cover bowl and handling loss.</small></span></label>
       </div>
     </section>
     <section class="panel results" aria-labelledby="results-title">
@@ -330,7 +339,7 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
         <div class="panel-head"><h2 id="results-title">Your dough recipe</h2><span class="live">Live recipe</span></div>
         <div class="metrics">
           <div class="metric"><span class="metric-label">Total dough</span><strong id="total">—</strong></div>
-          <div class="metric"><span class="metric-label">Per dough ball</span><strong id="ball">—</strong></div>
+          <div class="metric"><span class="metric-label" id="ball-label">Per dough ball</span><strong id="ball">—</strong></div>
           <div class="metric"><span class="metric-label">Hydration</span><strong id="hydration">75<span>%</span></strong></div>
         </div>
         <div id="stages"></div>
@@ -371,6 +380,7 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
 /* MODEL START */
 const METHODS = {
   straight:{name:"Straight",yeast:0.0025,reference:1.8645},
+  focaccia:{name:"Focaccia",reference:1.86214},
   poolish:{name:"Poolish",yeast:0.002,reference:1.814},
   biga:{name:"Biga",yeast:0.00225,reference:1.81425},
   sourdough:{name:"Sourdough",reference:1.814}
@@ -382,11 +392,31 @@ function calculate(s){
   const method=METHODS[s.method];
   const area=Math.PI*Math.pow(s.diameter/2,2);
   const ball=area*DENSITIES[s.crust]*28.35;
-  const total=ball*s.count*(s.allowance?1.05:1);
+  const focaccia=s.method==="focaccia";
+  const total=focaccia?s.focacciaTotal:ball*s.count*(s.allowance?1.05:1);
   const straight=s.method==="straight", sour=s.method==="sourdough";
+  const focacciaStarterRatio=0.1862;
   const row=(name,grams,percent,volume="")=>({name,grams,percent,volume});
   let flour,water,stages;
-  if(sour){
+  if(focaccia){
+    // Hybrid focaccia with 100% hydration starter at 18.62% of total flour.
+    const h=s.hydration/100;
+    flour=total/(1+h+0.01+0.00745+0.02048+0.02421);
+    water=flour*h;
+    const starter=flour*focacciaStarterRatio;
+    const starterFlour=starter/2;
+    const salt=flour*0.02048, malt=flour*0.01, yeast=flour*0.00745, oil=flour*0.02421;
+    stages=[{title:"Focaccia dough",note:"Hybrid sourdough · 100% hydration starter",rows:[
+      row("Bread flour",flour*0.95-starterFlour,Number(((flour*0.95-starterFlour)/flour*100).toFixed(2))),
+      row("Whole wheat flour",flour*0.05,5),
+      row("Water",water-starterFlour,Number(((water-starterFlour)/flour*100).toFixed(2))),
+      row("Active sourdough starter",starter,Number((starter/flour*100).toFixed(2))),
+      row("Diastatic malt powder",malt,1),
+      row("Instant yeast",yeast,Number((yeast/flour*100).toFixed(2))),
+      row("Salt",salt,Number((salt/flour*100).toFixed(2))),
+      row("Olive oil",oil,Number((oil/flour*100).toFixed(2)))
+    ]}];
+  }else if(sour){
     // All flour and water in the 100% hydration seed count toward the formula.
     const h=s.hydration/100;
     flour=total/(1+h+0.022+(s.oil?0.03:0)+(s.sweet?0.005:0));
@@ -436,6 +466,7 @@ function calculate(s){
           row("Main flour",flour*0.80,80),row("Additional water",water-preWater,s.hydration-(s.method==="poolish"?20:10)),...finish]}];
     }
   }
+  if(focaccia)return {total,ball:total,flour,water,stages,toppings:[]};
   const toppingBase=ball*1.05/method.reference;
   const sauce=toppingBase*SAUCE[straight?"straight":"preferment"][s.sauce];
   const cheese=toppingBase*CHEESE[s.cheese];
@@ -446,6 +477,11 @@ function calculate(s){
 }
 /* MODEL END */
 const GUIDES={
+  focaccia:{time:"About 1–2 days",steps:[
+    ["Mix day","Mix & rest","Mix the starter, yeast and water, then add the flours and malt. Rest 30 minutes. Add salt and oil, then mix until cohesive.","Cover and rest 15 minutes, then complete 2–3 stretch-and-fold or coil-fold sets, 15 minutes apart."],
+    ["Pan proof","Oil & rise","Transfer to a well-oiled pan and gently fold the dough into thirds. Rest until relaxed, airy and expanded, about 1 hour or longer if needed."],
+    ["Bake day","Dimple & bake","Oil the surface, dimple deeply and add any toppings. Bake at 450°F for 20–25 minutes, until deeply golden and the center is cooked."]
+  ]},
   straight:{time:"About 2–3 days",steps:[
     ["Day 1","Mix & ball","Mix everything except salt for 1–2 minutes. Add salt, cover and rest 20 minutes. Knead 3–5 minutes until smooth, aiming for 70°F dough.","Bulk ferment until 10–20% larger, about 1–2 hours. Fold every 30 minutes if needed. Divide into balls and rise about 25% at room temperature, roughly 1 hour."],
     ["Cold ferment","Rest in the fridge","Refrigerate the dough balls for 48–72 hours. Aim for 48 hours."],
@@ -470,7 +506,7 @@ const GUIDES={
   ]}
 };
 const $=id=>document.getElementById(id);
-const defaults={method:"straight",diameter:14,count:3,crust:"thin",sauce:"medium",cheese:"medium",oil:true,allowance:true,build:"direct",sweet:true,hydration:75};
+const defaults={method:"straight",diameter:14,count:3,crust:"thin",sauce:"medium",cheese:"medium",oil:true,allowance:true,build:"direct",sweet:true,hydration:75,focacciaTotal:1000};
 let state={...defaults},view="pizza";
 const grams=n=>n.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1});
 const whole=n=>Math.round(n).toLocaleString("en-US");
@@ -492,18 +528,23 @@ function render(){
   document.querySelectorAll("[data-method]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.method===state.method)));
   document.querySelectorAll("[data-size]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.size)===state.diameter)));
   document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
+  const isFocaccia=state.method==="focaccia";
   $("sourdough-settings").hidden=state.method!=="sourdough";
+  $("focaccia-settings").hidden=!isFocaccia;
+  ["pizza-diameter-field","pizza-count-field","pizza-crust-field","sauce-field","cheese-field","oil-option","allowance-option"].forEach(id=>$(id).hidden=isFocaccia);
+  $("ball-label").textContent=isFocaccia?"Batch size":"Per dough ball";
   $("hydration-range").value=state.hydration;$("hydration-input").value=state.hydration;$("hydration-value").textContent=state.hydration+"%";$("hydration").innerHTML=state.hydration+"<span>%</span>";
   document.querySelectorAll("[data-hydration]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.hydration)===state.hydration)));
   const hydrationHint=state.hydration<=64?"Firmer and easier to handle · useful for very hot pizza ovens.":state.hydration<=69?"Balanced and manageable · a reliable range for most home ovens.":state.hydration<=75?"Soft and airy · higher hydration gives a lighter crumb but a stickier dough.":state.hydration===100?"Equal weights of flour and water. Expect a very loose dough suited to a pan.":state.hydration>80?"Very wet dough. Add water gradually and consider baking in a pan.":"Very soft and sticky · best with strong flour and confident handling.";$("hydration-hint").textContent=hydrationHint;
   $("total").innerHTML=whole(result.total)+'<span>g</span>';
   $("ball").innerHTML=whole(result.ball)+'<span>g</span>';
   $("stages").innerHTML=result.stages.map(stageTable).join("")+
-    '<p class="table-note">Baker’s percentages are based on total flour. '+(state.oil?"Oil is included. ":"Oil is omitted. ")+(state.allowance?"Total includes 5% extra for handling.":"No handling allowance added.")+' '+(state.method!=="straight"?"Use the entire preferment in the final mix. ":"")+'</p>'+
+    '<p class="table-note">'+(isFocaccia?"Baker’s percentages are based on total flour. Starter is 100% hydration and included in the final dough weight.":"Baker’s percentages are based on total flour. "+(state.oil?"Oil is included. ":"Oil is omitted. ")+(state.allowance?"Total includes 5% extra for handling.":"No handling allowance added.")+' '+(state.method!=="straight"?"Use the entire preferment in the final mix. ":""))+'</p>'+
     '<p class="table-note">*Salt volume assumes Diamond Crystal kosher salt.</p>';
   const multiplier=view==="batch"?state.count:1;
+  $("toppings").closest("table").hidden=isFocaccia;
   $("toppings").innerHTML=result.toppings.map(r=>'<tr><td class="name">'+r.name+'</td><td class="weight">'+grams(r.grams*multiplier)+' g</td><td class="vol">'+(r.name==="Grated hard cheese"?(10*multiplier)+' g':r.volume==="—"?'—':volumeScaled(r,multiplier))+'</td></tr>').join("");
-  $("batch-caption").textContent=state.count+" × "+state.diameter+"″ · "+METHODS[state.method].name;
+  $("batch-caption").textContent=isFocaccia?whole(state.focacciaTotal)+" g focaccia batch":state.count+" × "+state.diameter+"″ · "+METHODS[state.method].name;
   $("minus").disabled=state.count<=1;$("plus").disabled=state.count>=50;
   const guide=getGuide();$("guide-time").textContent=guide.time;
   $("steps").innerHTML=guide.steps.map(g=>'<article class="step"><div class="step-kicker">'+g[0]+'</div><h3>'+g[1]+'</h3>'+g.slice(2).map(p=>'<p>'+p+'</p>').join("")+'</article>').join("");
@@ -524,7 +565,7 @@ function volumeScaled(r,m){
   return r.volume;
 }
 function sync(){
-  $("diameter").value=state.diameter;$("count").value=state.count;$("crust").value=state.crust;$("cheese").value=state.cheese;$("hydration-range").value=state.hydration;$("hydration-input").value=state.hydration;
+  $("diameter").value=state.diameter;$("count").value=state.count;$("crust").value=state.crust;$("cheese").value=state.cheese;$("focaccia-total").value=state.focacciaTotal;$("hydration-range").value=state.hydration;$("hydration-input").value=state.hydration;
   $("oil").checked=state.oil;$("allowance").checked=state.allowance;$("build").value=state.build;$("sweet").checked=state.sweet;setSauceOptions();render();
 }
 function numericInput(id,key,min,max,integer){
@@ -532,11 +573,11 @@ function numericInput(id,key,min,max,integer){
   el.addEventListener("input",()=>{let n=Number(el.value);if(el.value!==""&&Number.isFinite(n)&&n>=min&&n<=max&&(!integer||Number.isInteger(n))){state[key]=n;render();}});
   el.addEventListener("change",()=>{let n=Number(el.value);if(!el.value||!Number.isFinite(n))n=state[key];n=Math.min(max,Math.max(min,n));if(integer)n=Math.round(n);state[key]=n;el.value=n;render();});
 }
-numericInput("diameter","diameter",6,24,false);numericInput("count","count",1,50,true);numericInput("hydration-input","hydration",60,100,true);
+numericInput("diameter","diameter",6,24,false);numericInput("count","count",1,50,true);numericInput("focaccia-total","focacciaTotal",500,5000,true);numericInput("hydration-input","hydration",60,100,true);
 $("hydration-range").addEventListener("input",()=>{state.hydration=Number($("hydration-range").value);render();});
 
 document.querySelectorAll("[data-hydration]").forEach(b=>b.addEventListener("click",()=>{state.hydration=Number(b.dataset.hydration);render();}));
-document.querySelectorAll("[data-method]").forEach(b=>b.addEventListener("click",()=>{state.method=b.dataset.method;setSauceOptions();render();$("announce").textContent=METHODS[state.method].name+" dough selected.";}));
+document.querySelectorAll("[data-method]").forEach(b=>b.addEventListener("click",()=>{state.method=b.dataset.method;if(state.method==="focaccia")state.hydration=80;setSauceOptions();render();$("announce").textContent=METHODS[state.method].name+" dough selected.";}));
 document.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{state.diameter=Number(b.dataset.size);$("diameter").value=state.diameter;render();}));
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;render();}));
 ["crust","sauce","cheese","build"].forEach(k=>$(k).addEventListener("change",()=>{state[k]=$(k).value;render();}));
@@ -574,6 +615,7 @@ $("copy-share").addEventListener("click",async()=>{
 function readLink(){
   const p=new URLSearchParams(location.search);
   if(Object.hasOwn(METHODS,p.get("method")))state.method=p.get("method");
+  if(state.method==="focaccia"&&!p.has("hydration"))state.hydration=80;
   if(Object.hasOwn(DENSITIES,p.get("crust")))state.crust=p.get("crust");
   if(Object.hasOwn(CHEESE,p.get("cheese")))state.cheese=p.get("cheese");
   const h=Number(p.get("hydration"));if(Number.isInteger(h)&&h>=60&&h<=100)state.hydration=h;
