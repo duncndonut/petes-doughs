@@ -140,7 +140,7 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
 .dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:13px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(min-width:1100px){.panel-pad{padding:27px}.dough-card{padding:19px;gap:16px}.dough-card .sketch{width:72px;height:72px}}
-@media(max-width:1000px){.dough-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.dough-options{grid-template-columns:repeat(2,minmax(0,1fr))}.dough-card[data-method="focaccia"]:last-child{grid-column:1 / -1}}
 @media(max-width:850px){.wrap{width:min(100% - 40px,1160px)}.dough-card{gap:8px;padding:12px;min-height:105px}.dough-card .sketch{width:43px;height:43px}.card-title{font-size:21px}.card-desc{font-size:13px}.workspace{grid-template-columns:minmax(235px,.8fr) minmax(0,1.2fr);gap:14px}.panel-pad{padding:17px}.metric{padding:11px 8px}.vol{display:none}.hero-art{width:280px}.nav{gap:15px}}
 @media(max-width:670px){.wrap{width:calc(100% - 28px)}.topinner{height:61px}.wordmark{font-size:24px}.brandmark{width:28px;height:35px}.nav a{display:none}.nav{gap:0}.nav .btn{font-size:13px;padding:8px 10px}.hero-inner{min-height:180px;gap:0}.hero-copy{padding:23px 0 25px;max-width:100%}.hero-copy p{font-size:15px;max-width:340px}.hero-art{width:130px;height:145px;position:absolute;right:-35px;top:1px;opacity:.38;pointer-events:none}.hero-copy .eyebrow{font-size:10px;letter-spacing:1.4px}.hero h1{font-size:43px;font-variation-settings:"opsz" 48;letter-spacing:-.036em;margin:8px 0}.hero-copy p{max-width:290px}main{padding-top:23px}.section-heading{display:block;margin-bottom:12px}h2{font-size:27px}.section-heading p{font-size:14px}.dough-options{gap:7px}.dough-card{display:flex;padding:10px 8px;min-height:82px;border-radius:10px;text-align:left;gap:6px}.dough-card .sketch{width:32px;height:32px;display:block;margin:0;flex:none}.card-copy{padding:0 7px 0 0}.card-title{font-size:17px;margin:0;letter-spacing:-.6px}.card-desc{font-size:12px;line-height:1.25;margin-top:3px}.radio{width:11px;height:11px;top:7px;right:7px}.dough-card[aria-pressed="true"] .radio{border-width:3.5px}.workspace{display:block;margin-top:17px}.results{margin-top:15px}.panel-pad{padding:17px}.panel-head h2,.guide-intro h2{font-size:24px}.field{margin-top:14px}.steps{grid-template-columns:1fr;gap:13px}.guide-box{padding:17px}.guide-intro{align-items:start;flex-wrap:wrap}.sauce-content{grid-template-columns:1fr;gap:8px}.metric strong{font-size:25px}.metric-label{font-size:12px}.vol{display:none}td,th{font-size:13px}.stage-head h3{font-size:19px}.stage-note{font-size:12px}}
 @media(max-width:360px){.vol{display:none}.wordmark{font-size:21px}.brand{gap:6px}.metric{padding:9px 5px}.metric strong{font-size:22px}}
@@ -343,13 +343,13 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
           <div class="metric"><span class="metric-label">Hydration</span><strong id="hydration">75<span>%</span></strong></div>
         </div>
         <div id="stages"></div>
-        <div class="divider"></div>
-        <div class="topping-head">
+        <div class="divider" id="toppings-divider"></div>
+        <div class="topping-head" id="topping-head">
           <h3 class="subhead">Toppings</h3>
           <div class="segment" role="group" aria-label="Topping quantity view"><button data-view="pizza" aria-pressed="true">Per pizza</button><button data-view="batch" aria-pressed="false">Whole batch</button></div>
         </div>
-        <table aria-label="Topping quantities"><thead><tr><th>Ingredient</th><th>Weight</th><th class="vol">Approx. volume</th></tr></thead><tbody id="toppings"></tbody></table>
-        <p class="table-note">Volumes are estimates. Weigh ingredients for the most consistent results.</p>
+        <table id="topping-table" aria-label="Topping quantities"><thead><tr><th>Ingredient</th><th>Weight</th><th class="vol">Approx. volume</th></tr></thead><tbody id="toppings"></tbody></table>
+        <p class="table-note" id="topping-note">Volumes are estimates. Weigh ingredients for the most consistent results.</p>
         <div class="result-actions"><button class="btn" id="print"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 16H4V9h16v7h-3M7 14h10v7H7zM16 11h1"/></svg>Print recipe</button><span class="field-hint" id="batch-caption"></span></div>
       </div>
     </section>
@@ -359,7 +359,7 @@ dialog textarea{width:100%;min-height:100px;max-height:240px;resize:vertical;bor
       <div class="guide-intro"><h2 id="guide-title">Baking guide</h2><span class="time-tag" id="guide-time"></span></div>
       <div class="steps" id="steps"></div>
     </div>
-    <details class="sauce-box">
+    <details class="sauce-box" id="sauce-box">
       <summary>Classic NYC-style sauce</summary>
       <div class="sauce-content">
         <ul><li>28 oz canned tomatoes</li><li>5 g salt</li><li>12 g sugar</li><li>1 g oregano</li></ul>
@@ -542,7 +542,11 @@ function render(){
     '<p class="table-note">'+(isFocaccia?"Baker’s percentages are based on total flour. Starter is 100% hydration and included in the final dough weight.":"Baker’s percentages are based on total flour. "+(state.oil?"Oil is included. ":"Oil is omitted. ")+(state.allowance?"Total includes 5% extra for handling.":"No handling allowance added.")+' '+(state.method!=="straight"?"Use the entire preferment in the final mix. ":""))+'</p>'+
     '<p class="table-note">*Salt volume assumes Diamond Crystal kosher salt.</p>';
   const multiplier=view==="batch"?state.count:1;
-  $("toppings").closest("table").hidden=isFocaccia;
+  $("toppings-divider").hidden=isFocaccia;
+  $("topping-head").hidden=isFocaccia;
+  $("topping-table").hidden=isFocaccia;
+  $("topping-note").hidden=isFocaccia;
+  $("sauce-box").hidden=isFocaccia;
   $("toppings").innerHTML=result.toppings.map(r=>'<tr><td class="name">'+r.name+'</td><td class="weight">'+grams(r.grams*multiplier)+' g</td><td class="vol">'+(r.name==="Grated hard cheese"?(10*multiplier)+' g':r.volume==="—"?'—':volumeScaled(r,multiplier))+'</td></tr>').join("");
   $("batch-caption").textContent=isFocaccia?whole(state.focacciaTotal)+" g focaccia batch":state.count+" × "+state.diameter+"″ · "+METHODS[state.method].name;
   $("minus").disabled=state.count<=1;$("plus").disabled=state.count>=50;
