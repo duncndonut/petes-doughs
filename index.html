@@ -126,6 +126,7 @@ tr.reuse td:last-child{padding-right:8px}
 .step p{font-size:14px;line-height:1.55;color:#4f5e50}
 .step p+p{margin-top:8px}
 .sauce-box{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:var(--white);padding:14px 20px}
+.focaccia-mode #oil-option,.focaccia-mode #allowance-option,.focaccia-mode #toppings-divider,.focaccia-mode #topping-head,.focaccia-mode #topping-table,.focaccia-mode #topping-note,.focaccia-mode #sauce-box{display:none!important}
 summary{cursor:pointer;font-weight:700}
 .sauce-content{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:10px}
 .sauce-content p,.sauce-content li{font-size:14px;color:var(--muted)}
@@ -529,6 +530,7 @@ function render(){
   document.querySelectorAll("[data-size]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.size)===state.diameter)));
   document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
   const isFocaccia=state.method==="focaccia";
+  document.body.classList.toggle("focaccia-mode",isFocaccia);
   $("sourdough-settings").hidden=state.method!=="sourdough";
   $("focaccia-settings").hidden=!isFocaccia;
   ["pizza-diameter-field","pizza-count-field","pizza-crust-field","sauce-field","cheese-field","oil-option","allowance-option"].forEach(id=>$(id).hidden=isFocaccia);
